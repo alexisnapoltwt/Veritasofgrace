@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Droplets, Zap, FlaskConical, Award } from "lucide-react";
 
-const PRODUCT_IMG = "/manus-storage/k8-product_37715abb.jpg";
+const PRODUCT_IMG = "/manus-storage/waterfall_91945ec4.jpg";
 
 const ICONS = [Droplets, Zap, FlaskConical, Award];
 
@@ -114,7 +114,7 @@ export default function ProductSection() {
             >
               <img
                 src={PRODUCT_IMG}
-                alt="Enagic Water Ionizer"
+                alt="Pure Water - Waterfall"
                 className="w-full object-cover"
                 style={{ aspectRatio: "4/5", maxHeight: "520px" }}
               />
@@ -138,13 +138,13 @@ export default function ProductSection() {
                     className="font-display text-xl font-semibold"
                     style={{ color: "oklch(0.72 0.12 75)" }}
                   >
-                    Pure Water Ionizer
+                    Pure Water Excellence
                   </div>
                   <div
                     className="font-body text-xs mt-1"
                     style={{ color: "oklch(0.60 0.05 290)" }}
                   >
-                    Medical-Grade · 8 Plates · ISO Certified
+                    Enagic Technology · Medical-Grade
                   </div>
                 </div>
               </div>
