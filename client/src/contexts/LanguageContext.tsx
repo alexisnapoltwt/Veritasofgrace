@@ -68,6 +68,12 @@ export interface Translations {
     h2: string;
     body: string;
   };
+  faq: {
+    label: string;
+    h2: string;
+    body: string;
+    items: Array<{ q: string; a: string }>;
+  };
   footer: {
     tagline: string;
     privacy: string;
@@ -205,6 +211,53 @@ const translations: Record<Lang, Translations> = {
       h2: "Transformation Stories from Our Community",
       body: "See how our technology has changed lives. Real people. Real results. Real impact.",
     },
+    faq: {
+      label: "FREQUENTLY ASKED QUESTIONS",
+      h2: "Questions? We Have Answers",
+      body: "Learn more about how our service system works, who it's for, and what to expect.",
+      items: [
+        {
+          q: "What is Veritas of Grace?",
+          a: "Veritas of Grace is a health and wellness company dedicated to distributing advanced transformation technology and ideas. We partner with aesthetic clinics, hotels, wellness centers, and private individuals to provide medical-grade systems that enhance health and wellbeing without invasive procedures or strong medications.",
+        },
+        {
+          q: "How does the transformation system work?",
+          a: "Our system uses advanced technology to transform ordinary tap water into hydrogen-rich, alkaline water with a pH range from 2.5 to 11.5. This versatile water can be used for drinking, cooking, skincare treatments, and professional applications. The process is instant and requires no filters or replacement parts.",
+        },
+        {
+          q: "What are the benefits of hydrogen-rich water?",
+          a: "Hydrogen-rich water is clinically shown to support cellular hydration, enhance recovery, provide antioxidant benefits, and promote overall wellness. Many users report increased energy, improved skin clarity, and better athletic recovery within days of use.",
+        },
+        {
+          q: "Is this system suitable for my business?",
+          a: "Yes! Our system is designed for aesthetic clinics, florists, hairdressers, hotels, spas, rehabilitation centers, pension homes, and private individuals. Each industry benefits uniquely — from enhanced treatments to extended product life to improved guest experiences.",
+        },
+        {
+          q: "How long does it take to see results?",
+          a: "Many users notice changes within the first 3-7 days of consistent use. Results vary based on individual factors, but our transformation stories show measurable improvements in hydration, energy levels, and skin clarity within the first week.",
+        },
+        {
+          q: "Is the system certified and safe?",
+          a: "Absolutely. Our system is ISO 9001, 14001, and 13485 certified. It is registered as a medical device in Japan and has been used safely by thousands of professionals and families worldwide.",
+        },
+        {
+          q: "What is the cost?",
+          a: "Pricing varies based on your specific needs and industry. We offer flexible options for clinics, businesses, and private use. Contact us for a personalized quote and financing options.",
+        },
+        {
+          q: "Do I need to maintain or replace parts?",
+          a: "The system is designed for minimal maintenance. Platinum-coated titanium plates are durable and long-lasting. We provide full support and guidance to ensure your system performs optimally for years.",
+        },
+        {
+          q: "Can I try the system before purchasing?",
+          a: "Yes! We offer consultations and demonstrations so you can experience the transformation firsthand. Contact us to schedule a free consultation or attend a live event.",
+        },
+        {
+          q: "What happens after I purchase?",
+          a: "You'll receive comprehensive training, ongoing support, and access to our community of users. We're committed to your success and provide resources, tips, and guidance to maximize your results.",
+        },
+      ],
+    },
     footer: {
       tagline: "Health & Wealth Through Pure service",
       privacy: "Privacy Policy",
@@ -341,6 +394,53 @@ const translations: Record<Lang, Translations> = {
       h2: "Transformationshistorier från Vår Gemenskap",
       body: "Se hur vår teknologi har förändrat liv. Riktiga människor. Riktiga resultat. Riktiga effekter.",
     },
+    faq: {
+      label: "VANLIGA FRÅGOR",
+      h2: "Frågor? Vi Har Svar",
+      body: "Läs mer om hur vårt vattensystem fungerar, vem det är för och vad du kan förvänta dig.",
+      items: [
+        {
+          q: "Vad är Veritas of Grace?",
+          a: "Veritas of Grace är ett hälso- och välståndsföretag dedikerat till att distribuera avancerad transformationsteknik och idéer. Vi samarbetar med estetiska kliniker, hotell, wellnesscenter och privatpersoner för att tillhandahålla medicinsk-klassad system som förbättrar hälsa och välbefinnande utan invasiva procedurer eller starka mediciner.",
+        },
+        {
+          q: "Hur fungerar transformationssystemet?",
+          a: "Vårt system använder avancerad teknik för att omvandla vanligt kranvatten till väterik, alkaliskt vatten med ett pH-värde mellan 2,5 och 11,5. Detta mångsidiga vatten kan användas för drickning, matlagning, hudvård och professionella tillämpningar. Processen är omedelbar och kräver inga filter eller utbytesdelar.",
+        },
+        {
+          q: "Vilka är fördelarna med väterik vatten?",
+          a: "Väterik vatten har kliniskt visat sig stödja cellulär hydrering, förbättra återhämtning, ge antioxidativa fördelar och främja allmänt välbefinnande. Många användare rapporterar ökad energi, förbättrad hudhälsa och bättre idrottslig återhämtning inom dagar.",
+        },
+        {
+          q: "Är detta system lämpligt för min verksamhet?",
+          a: "Ja! Vårt system är utformat för estetiska kliniker, blomsterhandlare, frisörer, hotell, spa, rehabiliteringscentra, pensionärhem och privatpersoner. Varje bransch drar nytta på ett unikt sätt — från förbättrade behandlingar till förlängd produktlivslängd till förbättrade gästupplevelser.",
+        },
+        {
+          q: "Hur lång tid tar det att se resultat?",
+          a: "Många användare märker förändringar inom de första 3-7 dagarna med konsekvent användning. Resultaten varierar beroende på individuella faktorer, men våra transformationshistorier visar mätbara förbättringar inom den första veckan.",
+        },
+        {
+          q: "Är systemet certifierat och säkert?",
+          a: "Absolut. Vårt system är ISO 9001, 14001 och 13485 certifierat. Det är registrerat som medicinsk enhet i Japan och har använts säkert av tusentals yrkesverksamma och familjer världen över.",
+        },
+        {
+          q: "Vad kostar det?",
+          a: "Priserna varierar beroende på dina specifika behov och bransch. Vi erbjuder flexibla alternativ för kliniker, företag och privat användning. Kontakta oss för ett personligt pris och finansieringsalternativ.",
+        },
+        {
+          q: "Behöver jag underhålla eller byta delar?",
+          a: "Systemet är utformat för minimalt underhåll. Platinabeläggta titaniumplattor är hållbara och långvariga. Vi tillhandahåller fullständig support och vägledning för att säkerställa att ditt system fungerar optimalt i många år.",
+        },
+        {
+          q: "Kan jag prova systemet innan köp?",
+          a: "Ja! Vi erbjuder konsultationer och demonstrationer så att du kan uppleva transformationen på egen hand. Kontakta oss för att boka en gratis konsultation eller delta i ett live-event.",
+        },
+        {
+          q: "Vad händer efter köp?",
+          a: "Du får omfattande utbildning, löpande support och tillgång till vår gemenskap av användare. Vi är engagerade i din framgång och tillhandahåller resurser, tips och vägledning för att maximera dina resultat.",
+        },
+      ],
+    },
     footer: {
       tagline: "Hälsa & Välstånd Genom Rent Vatten",
       privacy: "Integritetspolicy",
@@ -476,6 +576,53 @@ const translations: Record<Lang, Translations> = {
       label: "RESULTADOS REALES",
       h2: "Historias de Transformacion de Nuestra Comunidad",
       body: "Mira como nuestra tecnologia ha cambiado vidas. Personas reales. Resultados reales. Impacto real.",
+    },
+    faq: {
+      label: "PREGUNTAS FRECUENTES",
+      h2: "Preguntas? Tenemos Respuestas",
+      body: "Aprende mas sobre como funciona nuestro sistema de agua, para quien es y que esperar.",
+      items: [
+        {
+          q: "Que es Veritas of Grace?",
+          a: "Veritas of Grace es una empresa de salud y bienestar dedicada a distribuir tecnologia de transformacion avanzada e ideas. Nos asociamos con clinicas esteticas, hoteles, centros de bienestar y personas privadas para proporcionar sistemas de grado medico que mejoren la salud y el bienestar sin procedimientos invasivos ni medicamentos fuertes.",
+        },
+        {
+          q: "Como funciona el sistema de transformacion?",
+          a: "Nuestro sistema utiliza tecnologia avanzada para transformar el agua del grifo ordinaria en agua alcalina rica en hidrogeno con un rango de pH de 2,5 a 11,5. Esta agua versatil se puede utilizar para beber, cocinar, tratamientos de la piel y aplicaciones profesionales. El proceso es instantaneo y no requiere filtros ni piezas de repuesto.",
+        },
+        {
+          q: "Cuales son los beneficios del agua rica en hidrogeno?",
+          a: "El agua rica en hidrogeno ha demostrado clinicamente que apoya la hidratacion celular, mejora la recuperacion, proporciona beneficios antioxidantes y promueve el bienestar general. Muchos usuarios reportan mayor energia, claridad de piel mejorada y mejor recuperacion atletica en cuestion de dias.",
+        },
+        {
+          q: "Es este sistema adecuado para mi negocio?",
+          a: "Si! Nuestro sistema esta diseñado para clinicas esteticas, floristas, peluqueros, hoteles, spas, centros de rehabilitacion, hogares de ancianos y personas privadas. Cada industria se beneficia de manera unica desde tratamientos mejorados hasta vida util extendida del producto hasta experiencias de huespedes mejoradas.",
+        },
+        {
+          q: "Cuanto tiempo tarda en ver resultados?",
+          a: "Muchos usuarios notan cambios dentro de los primeros 3-7 dias de uso consistente. Los resultados varian segun factores individuales, pero nuestras historias de transformacion muestran mejoras medibles en hidratacion, niveles de energia y claridad de piel dentro de la primera semana.",
+        },
+        {
+          q: "Esta el sistema certificado y es seguro?",
+          a: "Absolutamente. Nuestro sistema esta certificado ISO 9001, 14001 y 13485. Esta registrado como dispositivo medico en Japon y ha sido utilizado de manera segura por miles de profesionales y familias en todo el mundo.",
+        },
+        {
+          q: "Cual es el costo?",
+          a: "Los precios varian segun tus necesidades especificas e industria. Ofrecemos opciones flexibles para clinicas, negocios y uso privado. Contactanos para obtener un presupuesto personalizado y opciones de financiamiento.",
+        },
+        {
+          q: "Necesito mantener o reemplazar piezas?",
+          a: "El sistema esta diseñado para mantenimiento minimo. Las placas de titanio recubiertas de platino son duraderas y de larga duracion. Proporcionamos soporte completo y orientacion para garantizar que tu sistema funcione de manera optima durante años.",
+        },
+        {
+          q: "Puedo probar el sistema antes de comprar?",
+          a: "Si! Ofrecemos consultas y demostraciones para que puedas experimentar la transformacion por ti mismo. Contactanos para programar una consulta gratuita o asistir a un evento en vivo.",
+        },
+        {
+          q: "Que sucede despues de comprar?",
+          a: "Recibiras capacitacion completa, soporte continuo y acceso a nuestra comunidad de usuarios. Estamos comprometidos con tu exito y proporcionamos recursos, consejos y orientacion para maximizar tus resultados.",
+        },
+      ],
     },
     footer: {
       tagline: "Salud y Riqueza a Traves del Agua Pura",
