@@ -1,0 +1,491 @@
+/**
+ * LanguageContext — Veritas of Grace
+ * Manages EN / SV / ES translations for the landing page.
+ */
+import React, { createContext, useContext, useState } from "react";
+
+export type Lang = "en" | "sv" | "es";
+
+export interface Translations {
+  nav: {
+    home: string;
+    about: string;
+    product: string;
+    business: string;
+    contact: string;
+  };
+  hero: {
+    label: string;
+    h1: string;
+    sub: string;
+    cta1: string;
+    cta2: string;
+  };
+  about: {
+    label: string;
+    h2: string;
+    body1: string;
+    body2: string;
+    quote: string;
+    quoteAuthor: string;
+  };
+  product: {
+    label: string;
+    h2: string;
+    body: string;
+    cta: string;
+    features: Array<{ title: string; body: string }>;
+  };
+  whoFor: {
+    label: string;
+    h2: string;
+    intro: string;
+    segments: Array<{ title: string; body: string }>;
+  };
+  community: {
+    label: string;
+    h2: string;
+    body: string;
+    cta: string;
+  };
+  contact: {
+    label: string;
+    h2: string;
+    body: string;
+    cta: string;
+    fields: {
+      name: string;
+      email: string;
+      phone: string;
+      type: string;
+      message: string;
+      typeOptions: string[];
+      privacy: string;
+    };
+  };
+  footer: {
+    tagline: string;
+    privacy: string;
+    terms: string;
+    contact: string;
+    copyright: string;
+  };
+}
+
+const translations: Record<Lang, Translations> = {
+  en: {
+    nav: {
+      home: "Home",
+      about: "About",
+      product: "Our System",
+      business: "For Your Business",
+      contact: "Contact",
+    },
+    hero: {
+      label: "HEALTH & WEALTH THROUGH PURE WATER",
+      h1: "Your Body Deserves the Purest Foundation",
+      sub: "Certified technology. Measurable results. A life transformed — one glass at a time.",
+      cta1: "Discover Our Water System",
+      cta2: "Book a Free Consultation",
+    },
+    about: {
+      label: "WHO WE ARE",
+      h2: "Where Science Meets Grace",
+      body1:
+        "Veritas of Grace was founded on a single conviction: that true health begins with what you put into your body. As a Certified Aesthetic Engineer, I have spent years studying how today's technology can transform our wellbeing — without surgeries, without strong medicines, and without compromise.",
+      body2:
+        "Our mission is to distribute not just products, but ideas. We partner with the community — together we thrive. Whether you are an aesthetic clinic seeking the purest water for treatments, a hotel committed to guest wellness, or a family ready to invest in their health — Veritas of Grace is your trusted partner.",
+      quote:
+        "My mission is to show what today's technology can do for us — without surgeries or strong medicines.",
+      quoteAuthor: "Founder & Owner, Veritas of Grace",
+    },
+    product: {
+      label: "THE TECHNOLOGY",
+      h2: "The World's Most Advanced Water Ionizer — by Enagic",
+      body: "This medical-grade ionization system by Enagic that transforms ordinary tap water into hydrogen-rich, alkaline water — clinically shown to support hydration, cellular health, and recovery.",
+      cta: "Request Pricing & Information",
+      features: [
+        {
+          title: "Medical-Grade Ionization",
+          body: "8 platinum-coated titanium plates produce the most powerful ionization available for home and professional use.",
+        },
+        {
+          title: "Hydrogen-Rich Water",
+          body: "Molecular hydrogen is one of the most potent antioxidants known to science — delivered in every glass.",
+        },
+        {
+          title: "pH Range 2.5 – 11.5",
+          body: "From beauty water to strong alkaline — versatile for drinking, cooking, skincare, and cleaning.",
+        },
+        {
+          title: "Certified & Trusted",
+          body: "Enagic is ISO 9001, 14001 & 13485 certified. It is registered as a medical device in Japan.",
+        },
+      ],
+    },
+    whoFor: {
+      label: "YOUR INDUSTRY",
+      h2: "Pure Water for Every Professional",
+      intro:
+        "This system serves professionals who understand that quality is not a luxury — it is a standard.",
+      segments: [
+        {
+          title: "Aesthetic Clinics",
+          body: "Elevate treatments with ultra-pure water for facials, post-procedure care, and equipment sterilization.",
+        },
+        {
+          title: "Florists",
+          body: "Extend the life of your flowers with pH-optimized water that keeps blooms vibrant longer.",
+        },
+        {
+          title: "Hairdressers",
+          body: "Protect colour treatments and scalp health with soft, mineral-balanced water.",
+        },
+        {
+          title: "Hotels & Spas",
+          body: "Offer guests a premium wellness experience from the first glass to the last treatment.",
+        },
+        {
+          title: "Rehabilitation Centres",
+          body: "Support recovery with hydrogen-rich water shown to reduce oxidative stress.",
+        },
+        {
+          title: "Pension Homes",
+          body: "Invest in the daily hydration and cellular health of your residents.",
+        },
+        {
+          title: "Private Persons",
+          body: "Give your family the gift of the world's cleanest, most health-supportive water.",
+        },
+        {
+          title: "Influencers & Wellness Leaders",
+          body: "Partner with us and share a product you can stand behind — with full integrity.",
+        },
+      ],
+    },
+    community: {
+      label: "TOGETHER WE THRIVE",
+      h2: "More Than a Product — A Movement",
+      body: "At Veritas of Grace, we believe that health and wealth are not individual pursuits — they are community achievements. When you join our network, you gain access to a global community of health-conscious professionals, entrepreneurs, and visionaries who support each other's growth.",
+      cta: "Join the Community",
+    },
+    contact: {
+      label: "TAKE THE FIRST STEP",
+      h2: "Ready to Transform Your Water?",
+      body: "Whether you want to learn more, request a demo, or explore partnership opportunities — we are here. Fill in your details and we will be in touch within 24 hours.",
+      cta: "Send My Request",
+      fields: {
+        name: "Full Name",
+        email: "Email Address",
+        phone: "Phone (optional)",
+        type: "I am a",
+        message: "Message (optional)",
+        typeOptions: [
+          "Aesthetic Clinic",
+          "Florist",
+          "Hairdresser",
+          "Hotel or Spa",
+          "Rehabilitation Centre",
+          "Pension Home",
+          "Private Person",
+          "Influencer",
+          "Other",
+        ],
+        privacy:
+          "Your information is kept strictly confidential. We never share your data.",
+      },
+    },
+    footer: {
+      tagline: "Health & Wealth Through Pure Water",
+      privacy: "Privacy Policy",
+      terms: "Terms",
+      contact: "Contact",
+      copyright: "© 2024 Veritas of Grace. All rights reserved.",
+    },
+  },
+
+  sv: {
+    nav: {
+      home: "Hem",
+      about: "Om Oss",
+      product: "Vårt System",
+      business: "För Ditt Företag",
+      contact: "Kontakt",
+    },
+    hero: {
+      label: "HÄLSA & VÄLSTÅND GENOM RENT VATTEN",
+      h1: "Din Kropp Förtjänar Den Renaste Grunden",
+      sub: "Certifierad teknologi. Mätbara resultat. Ett liv förändrat — ett glas i taget.",
+      cta1: "Upptäck Vårt Vattensystem",
+      cta2: "Boka en Gratis Konsultation",
+    },
+    about: {
+      label: "VILKA VI ÄR",
+      h2: "Där Vetenskap Möter Nåd",
+      body1:
+        "Veritas of Grace grundades på en övertygelse: att verklig hälsa börjar med vad du ger din kropp. Som certifierad estetisk ingenjör har jag ägnat år åt att studera hur dagens teknologi kan förändra vårt välmående — utan kirurgi, utan starka mediciner och utan kompromisser.",
+      body2:
+        "Vår mission är att distribuera inte bara produkter, utan idéer. Vi samarbetar med samhället — tillsammans blomstrar vi. Oavsett om du är en estetisk klinik som söker det renaste vattnet för behandlingar, ett hotell engagerat för gästernas välmående, eller en familj redo att investera i sin hälsa — Veritas of Grace är din betrodda partner.",
+      quote:
+        "Min mission är att visa vad dagens teknologi kan göra för oss — utan kirurgi eller starka mediciner.",
+      quoteAuthor: "Grundare & Ägare, Veritas of Grace",
+    },
+    product: {
+      label: "TEKNOLOGIN",
+      h2: "Världens Mest Avancerade Vattenjonisator — av Enagic",
+      body: "Detta medicinsk-klassade joniseringssystem från Enagic som omvandlar vanligt kranvatten till väterik, alkaliskt vatten — kliniskt visat att stödja hydrering, cellulär hälsa och återhämtning.",
+      cta: "Begär Priser & Information",
+      features: [
+        {
+          title: "Medicinsk-Klassad Jonisering",
+          body: "8 platinabelagda titanplattor producerar den kraftfullaste joniseringen tillgänglig för hem- och professionellt bruk.",
+        },
+        {
+          title: "Väterikt Vatten",
+          body: "Molekylärt väte är ett av de kraftfullaste antioxidanterna som vetenskapen känner till — levererat i varje glas.",
+        },
+        {
+          title: "pH-område 2,5 – 11,5",
+          body: "Från skönhetsvatten till starkt alkaliskt — mångsidigt för dricka, matlagning, hudvård och rengöring.",
+        },
+        {
+          title: "Certifierat & Pålitligt",
+          body: "Enagic är ISO 9001, 14001 & 13485-certifierat. Det är registrerat som en medicinsk enhet i Japan.",
+        },
+      ],
+    },
+    whoFor: {
+      label: "DIN BRANSCH",
+      h2: "Rent Vatten för Varje Yrkesperson",
+      intro:
+        "Det här systemet betjänar yrkesverksamma som förstår att kvalitet inte är en lyx — det är en standard.",
+      segments: [
+        {
+          title: "Estetiska Kliniker",
+          body: "Höj behandlingar med ultarent vatten för ansiktsbehandlingar, eftervård och sterilisering av utrustning.",
+        },
+        {
+          title: "Blomsterhandlare",
+          body: "Förläng livslängden på dina blommor med pH-optimerat vatten som håller blommorna levande längre.",
+        },
+        {
+          title: "Frisörer",
+          body: "Skydda färgbehandlingar och hårbottenns hälsa med mjukt, mineralbalanserat vatten.",
+        },
+        {
+          title: "Hotell & Spa",
+          body: "Erbjud gäster en premium wellnessupplevelse från det första glaset till den sista behandlingen.",
+        },
+        {
+          title: "Rehabiliteringscenter",
+          body: "Stöd återhämtning med väterikt vatten som visat sig minska oxidativ stress.",
+        },
+        {
+          title: "Pensionshem",
+          body: "Investera i den dagliga hydreringen och cellulära hälsan hos dina boende.",
+        },
+        {
+          title: "Privatpersoner",
+          body: "Ge din familj gåvan av världens renaste, mest hälsofrämjande vatten.",
+        },
+        {
+          title: "Influencers & Wellnessledare",
+          body: "Samarbeta med oss och dela en produkt du kan stå bakom — med full integritet.",
+        },
+      ],
+    },
+    community: {
+      label: "TILLSAMMANS BLOMSTRAR VI",
+      h2: "Mer Än En Produkt — En Rörelse",
+      body: "På Veritas of Grace tror vi att hälsa och välstånd inte är individuella mål — de är gemensamma prestationer. När du går med i vårt nätverk får du tillgång till en global gemenskap av hälsomedvetna yrkesverksamma, entreprenörer och visionärer som stödjer varandras tillväxt.",
+      cta: "Gå Med i Gemenskapen",
+    },
+    contact: {
+      label: "TA DET FÖRSTA STEGET",
+      h2: "Redo att Förändra Ditt Vatten?",
+      body: "Oavsett om du vill lära dig mer, begära en demo eller utforska partnerskapsmöjligheter — vi finns här. Fyll i dina uppgifter och vi hör av oss inom 24 timmar.",
+      cta: "Skicka Min Förfrågan",
+      fields: {
+        name: "Fullständigt Namn",
+        email: "E-postadress",
+        phone: "Telefon (valfritt)",
+        type: "Jag är",
+        message: "Meddelande (valfritt)",
+        typeOptions: [
+          "Estetisk Klinik",
+          "Blomsterhandlare",
+          "Frisör",
+          "Hotell eller Spa",
+          "Rehabiliteringscenter",
+          "Pensionshem",
+          "Privatperson",
+          "Influencer",
+          "Annat",
+        ],
+        privacy:
+          "Din information hålls strikt konfidentiell. Vi delar aldrig dina uppgifter.",
+      },
+    },
+    footer: {
+      tagline: "Hälsa & Välstånd Genom Rent Vatten",
+      privacy: "Integritetspolicy",
+      terms: "Villkor",
+      contact: "Kontakt",
+      copyright: "© 2024 Veritas of Grace. Alla rättigheter förbehållna.",
+    },
+  },
+
+  es: {
+    nav: {
+      home: "Inicio",
+      about: "Sobre Nosotros",
+      product: "Nuestro Sistema",
+      business: "Para Tu Negocio",
+      contact: "Contacto",
+    },
+    hero: {
+      label: "SALUD Y RIQUEZA A TRAVÉS DEL AGUA PURA",
+      h1: "Tu Cuerpo Merece la Base Más Pura",
+      sub: "Tecnología certificada. Resultados medibles. Una vida transformada — un vaso a la vez.",
+      cta1: "Descubre Nuestro Sistema de Agua",
+      cta2: "Reserva una Consulta Gratuita",
+    },
+    about: {
+      label: "QUIÉNES SOMOS",
+      h2: "Donde la Ciencia Se Une a la Gracia",
+      body1:
+        "Veritas of Grace fue fundada con una convicción: que la verdadera salud comienza con lo que le das a tu cuerpo. Como Ingeniera Estética Certificada, he dedicado años a estudiar cómo la tecnología actual puede transformar nuestro bienestar — sin cirugías, sin medicamentos fuertes y sin compromisos.",
+      body2:
+        "Nuestra misión es distribuir no solo productos, sino ideas. Colaboramos con la comunidad — juntos prosperamos. Ya sea que seas una clínica estética que busca el agua más pura para tratamientos, un hotel comprometido con el bienestar de sus huéspedes, o una familia lista para invertir en su salud — Veritas of Grace es tu socio de confianza.",
+      quote:
+        "Mi misión es mostrar lo que la tecnología actual puede hacer por nosotros — sin cirugías ni medicamentos fuertes.",
+      quoteAuthor: "Fundadora y Propietaria, Veritas of Grace",
+    },
+    product: {
+      label: "LA TECNOLOGÍA",
+      h2: "El Ionizador de Agua Más Avanzado del Mundo — por Enagic",
+      body: "Este sistema de ionización de grado médico de Enagic que transforma el agua corriente del grifo en agua alcalina rica en hidrógeno — clínicamente demostrado para apoyar la hidratación, la salud celular y la recuperación.",
+      cta: "Solicitar Precios e Información",
+      features: [
+        {
+          title: "Ionización de Grado Médico",
+          body: "8 placas de titanio recubiertas de platino producen la ionización más potente disponible para uso doméstico y profesional.",
+        },
+        {
+          title: "Agua Rica en Hidrógeno",
+          body: "El hidrógeno molecular es uno de los antioxidantes más potentes conocidos por la ciencia — entregado en cada vaso.",
+        },
+        {
+          title: "Rango de pH 2,5 – 11,5",
+          body: "Desde agua de belleza hasta alcalina fuerte — versátil para beber, cocinar, cuidado de la piel y limpieza.",
+        },
+        {
+          title: "Certificado y Confiable",
+          body: "Enagic está certificado ISO 9001, 14001 y 13485. Está registrado como dispositivo médico en Japón.",
+        },
+      ],
+    },
+    whoFor: {
+      label: "TU INDUSTRIA",
+      h2: "Agua Pura para Cada Profesional",
+      intro:
+        "Este sistema sirve a profesionales que entienden que la calidad no es un lujo — es un estándar.",
+      segments: [
+        {
+          title: "Clínicas Estéticas",
+          body: "Eleva los tratamientos con agua ultrapura para faciales, cuidados post-procedimiento y esterilización de equipos.",
+        },
+        {
+          title: "Floristas",
+          body: "Extiende la vida de tus flores con agua optimizada en pH que mantiene los capullos vibrantes por más tiempo.",
+        },
+        {
+          title: "Peluquerías",
+          body: "Protege los tratamientos de color y la salud del cuero cabelludo con agua suave y equilibrada en minerales.",
+        },
+        {
+          title: "Hoteles y Spas",
+          body: "Ofrece a los huéspedes una experiencia de bienestar premium desde el primer vaso hasta el último tratamiento.",
+        },
+        {
+          title: "Centros de Rehabilitación",
+          body: "Apoya la recuperación con agua rica en hidrógeno que ha demostrado reducir el estrés oxidativo.",
+        },
+        {
+          title: "Residencias de Ancianos",
+          body: "Invierte en la hidratación diaria y la salud celular de tus residentes.",
+        },
+        {
+          title: "Personas Privadas",
+          body: "Dale a tu familia el regalo del agua más limpia y saludable del mundo.",
+        },
+        {
+          title: "Influencers y Líderes de Bienestar",
+          body: "Asóciate con nosotros y comparte un producto en el que puedas confiar — con total integridad.",
+        },
+      ],
+    },
+    community: {
+      label: "JUNTOS PROSPERAMOS",
+      h2: "Más Que un Producto — Un Movimiento",
+      body: "En Veritas of Grace, creemos que la salud y la riqueza no son logros individuales — son logros comunitarios. Cuando te unes a nuestra red, obtienes acceso a una comunidad global de profesionales conscientes de la salud, emprendedores y visionarios que apoyan el crecimiento mutuo.",
+      cta: "Únete a la Comunidad",
+    },
+    contact: {
+      label: "DA EL PRIMER PASO",
+      h2: "¿Listo para Transformar Tu Agua?",
+      body: "Ya sea que quieras aprender más, solicitar una demostración o explorar oportunidades de asociación — estamos aquí. Completa tus datos y nos pondremos en contacto en 24 horas.",
+      cta: "Enviar Mi Solicitud",
+      fields: {
+        name: "Nombre Completo",
+        email: "Correo Electrónico",
+        phone: "Teléfono (opcional)",
+        type: "Soy",
+        message: "Mensaje (opcional)",
+        typeOptions: [
+          "Clínica Estética",
+          "Florista",
+          "Peluquería",
+          "Hotel o Spa",
+          "Centro de Rehabilitación",
+          "Residencia de Ancianos",
+          "Persona Privada",
+          "Influencer",
+          "Otro",
+        ],
+        privacy:
+          "Tu información se mantiene estrictamente confidencial. Nunca compartimos tus datos.",
+      },
+    },
+    footer: {
+      tagline: "Salud y Riqueza a Través del Agua Pura",
+      privacy: "Política de Privacidad",
+      terms: "Términos",
+      contact: "Contacto",
+      copyright: "© 2024 Veritas of Grace. Todos los derechos reservados.",
+    },
+  },
+};
+
+interface LanguageContextType {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  t: Translations;
+}
+
+const LanguageContext = createContext<LanguageContextType | null>(null);
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLang] = useState<Lang>("en");
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLang() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLang must be used within LanguageProvider");
+  return ctx;
+}
