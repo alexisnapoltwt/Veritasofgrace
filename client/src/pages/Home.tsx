@@ -9,6 +9,7 @@ import AboutSection from "@/components/AboutSection";
 import ProductSection from "@/components/ProductSection";
 import WhoForSection from "@/components/WhoForSection";
 import CommunitySection from "@/components/CommunitySection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -21,6 +22,7 @@ export default function Home() {
       <ProductSection />
       <WhoForSection />
       <CommunitySection />
+      <TestimonialsSection />
       <ContactSection />
       <Footer />
     </div>

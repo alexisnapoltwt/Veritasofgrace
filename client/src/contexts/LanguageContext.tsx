@@ -63,6 +63,11 @@ export interface Translations {
       privacy: string;
     };
   };
+  testimonials: {
+    label: string;
+    h2: string;
+    body: string;
+  };
   footer: {
     tagline: string;
     privacy: string;
@@ -195,6 +200,11 @@ const translations: Record<Lang, Translations> = {
           "Your information is kept strictly confidential. We never share your data.",
       },
     },
+    testimonials: {
+      label: "REAL RESULTS",
+      h2: "Transformation Stories from Our Community",
+      body: "See how our technology has changed lives. Real people. Real results. Real impact.",
+    },
     footer: {
       tagline: "Health & Wealth Through Pure service",
       privacy: "Privacy Policy",
@@ -325,6 +335,11 @@ const translations: Record<Lang, Translations> = {
         privacy:
           "Din information hålls strikt konfidentiell. Vi delar aldrig dina uppgifter.",
       },
+    },
+    testimonials: {
+      label: "RIKTIGA RESULTAT",
+      h2: "Transformationshistorier från Vår Gemenskap",
+      body: "Se hur vår teknologi har förändrat liv. Riktiga människor. Riktiga resultat. Riktiga effekter.",
     },
     footer: {
       tagline: "Hälsa & Välstånd Genom Rent Vatten",
@@ -457,10 +472,15 @@ const translations: Record<Lang, Translations> = {
           "Tu información se mantiene estrictamente confidencial. Nunca compartimos tus datos.",
       },
     },
+    testimonials: {
+      label: "RESULTADOS REALES",
+      h2: "Historias de Transformacion de Nuestra Comunidad",
+      body: "Mira como nuestra tecnologia ha cambiado vidas. Personas reales. Resultados reales. Impacto real.",
+    },
     footer: {
-      tagline: "Salud y Riqueza a Través del Agua Pura",
-      privacy: "Política de Privacidad",
-      terms: "Términos",
+      tagline: "Salud y Riqueza a Traves del Agua Pura",
+      privacy: "Politica de Privacidad",
+      terms: "Terminos",
       contact: "Contacto",
       copyright: "© 2024 Veritas of Grace. Todos los derechos reservados.",
     },
