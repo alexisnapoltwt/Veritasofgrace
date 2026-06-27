@@ -10,6 +10,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -28,6 +29,7 @@ function App() {
         <LanguageProvider>
           <TooltipProvider>
             <Toaster />
+            <FloatingWhatsApp />
             <Router />
           </TooltipProvider>
         </LanguageProvider>
