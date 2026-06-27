@@ -8,6 +8,7 @@ import { useLang, type Lang } from "@/contexts/LanguageContext";
 import { Menu, X } from "lucide-react";
 
 const LOGO_URL = "/manus-storage/veritas-logo_f18560f5.png";
+const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: "en", label: "EN" },
@@ -75,6 +76,11 @@ export default function Navbar() {
                 Health & Wealth
               </div>
             </div>
+            <img
+              src={TWT_LOGO_URL}
+              alt="TWT Partner"
+              className="h-8 w-auto object-contain ml-2 lg:ml-4 transition-transform duration-300 group-hover:scale-105"
+            />
           </a>
 
           {/* Desktop Nav Links */}

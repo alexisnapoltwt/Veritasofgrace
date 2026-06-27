@@ -1,6 +1,6 @@
 /**
  * HeroSection — Veritas of Grace
- * Full-viewport hero with dark purple background, crystalline water imagery,
+ * Full-viewport hero with dark purple background, crystalline service imagery,
  * asymmetric layout, and animated entrance.
  */
 import { useEffect, useRef } from "react";
@@ -145,7 +145,7 @@ export default function HeroSection() {
               {[
                 "ISO 9001 Certified",
                 "Medical-Grade Technology",
-                "Enagic Authorized",
+                "TWT Partner Authorized",
               ].map((badge) => (
                 <div key={badge} className="flex items-center gap-2">
                   <div
@@ -164,7 +164,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Floating logo watermark — right side */}
+        {/* Floating logo servicemark — right side */}
         <div
           className="absolute hidden lg:block"
           style={{

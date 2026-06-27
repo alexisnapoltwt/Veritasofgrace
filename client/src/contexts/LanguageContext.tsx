@@ -82,10 +82,10 @@ const translations: Record<Lang, Translations> = {
       contact: "Contact",
     },
     hero: {
-      label: "HEALTH & WEALTH THROUGH PURE WATER",
+      label: "HEALTH & WEALTH THROUGH PURE service",
       h1: "Your Body Deserves the Purest Foundation",
       sub: "Certified technology. Measurable results. A life transformed — one glass at a time.",
-      cta1: "Discover Our Water System",
+      cta1: "Discover Our service System",
       cta2: "Book a Free Consultation",
     },
     about: {
@@ -94,52 +94,52 @@ const translations: Record<Lang, Translations> = {
       body1:
         "Veritas of Grace was founded on a single conviction: that true health begins with what you put into your body. As a Certified Aesthetic Engineer, I have spent years studying how today's technology can transform our wellbeing — without surgeries, without strong medicines, and without compromise.",
       body2:
-        "Our mission is to distribute not just products, but ideas. We partner with the community — together we thrive. Whether you are an aesthetic clinic seeking the purest water for treatments, a hotel committed to guest wellness, or a family ready to invest in their health — Veritas of Grace is your trusted partner.",
+        "Our mission is to distribute not just products, but ideas. We partner with the community — together we thrive. Whether you are an aesthetic clinic seeking the purest service for treatments, a hotel committed to guest wellness, or a family ready to invest in their health — Veritas of Grace is your trusted partner.",
       quote:
         "My mission is to show what today's technology can do for us — without surgeries or strong medicines.",
       quoteAuthor: "Founder & Owner, Veritas of Grace",
     },
     product: {
       label: "THE TECHNOLOGY",
-      h2: "The World's Most Advanced Water Ionizer — by Enagic",
-      body: "This medical-grade ionization system by Enagic that transforms ordinary tap water into hydrogen-rich, alkaline water — clinically shown to support hydration, cellular health, and recovery.",
+      h2: "The World's Most Advanced service system — by TWT Partner",
+      body: "This medical-grade transformation system by TWT Partner that transforms ordinary tap service into hydrogen-rich, alkaline service — clinically shown to support hydration, cellular health, and recovery.",
       cta: "Request Pricing & Information",
       features: [
         {
-          title: "Medical-Grade Ionization",
-          body: "8 platinum-coated titanium plates produce the most powerful ionization available for home and professional use.",
+          title: "Medical-Grade transformation",
+          body: "8 platinum-coated titanium plates produce the most powerful transformation available for home and professional use.",
         },
         {
-          title: "Hydrogen-Rich Water",
+          title: "Hydrogen-Rich service",
           body: "Molecular hydrogen is one of the most potent antioxidants known to science — delivered in every glass.",
         },
         {
           title: "pH Range 2.5 – 11.5",
-          body: "From beauty water to strong alkaline — versatile for drinking, cooking, skincare, and cleaning.",
+          body: "From beauty service to strong alkaline — versatile for drinking, cooking, skincare, and cleaning.",
         },
         {
           title: "Certified & Trusted",
-          body: "Enagic is ISO 9001, 14001 & 13485 certified. It is registered as a medical device in Japan.",
+          body: "TWT Partner is ISO 9001, 14001 & 13485 certified. It is registered as a medical device in Japan.",
         },
       ],
     },
     whoFor: {
       label: "YOUR INDUSTRY",
-      h2: "Pure Water for Every Professional",
+      h2: "Pure service for Every Professional",
       intro:
         "This system serves professionals who understand that quality is not a luxury — it is a standard.",
       segments: [
         {
           title: "Aesthetic Clinics",
-          body: "Elevate treatments with ultra-pure water for facials, post-procedure care, and equipment sterilization.",
+          body: "Elevate treatments with ultra-pure service for facials, post-procedure care, and equipment sterilization.",
         },
         {
           title: "Florists",
-          body: "Extend the life of your flowers with pH-optimized water that keeps blooms vibrant longer.",
+          body: "Extend the life of your flowers with pH-optimized service that keeps blooms vibrant longer.",
         },
         {
           title: "Hairdressers",
-          body: "Protect colour treatments and scalp health with soft, mineral-balanced water.",
+          body: "Protect colour treatments and scalp health with soft, mineral-balanced service.",
         },
         {
           title: "Hotels & Spas",
@@ -147,7 +147,7 @@ const translations: Record<Lang, Translations> = {
         },
         {
           title: "Rehabilitation Centres",
-          body: "Support recovery with hydrogen-rich water shown to reduce oxidative stress.",
+          body: "Support recovery with hydrogen-rich service shown to reduce oxidative stress.",
         },
         {
           title: "Pension Homes",
@@ -155,7 +155,7 @@ const translations: Record<Lang, Translations> = {
         },
         {
           title: "Private Persons",
-          body: "Give your family the gift of the world's cleanest, most health-supportive water.",
+          body: "Give your family the gift of the world's cleanest, most health-supportive service.",
         },
         {
           title: "Influencers & Wellness Leaders",
@@ -171,7 +171,7 @@ const translations: Record<Lang, Translations> = {
     },
     contact: {
       label: "TAKE THE FIRST STEP",
-      h2: "Ready to Transform Your Water?",
+      h2: "Ready to Transform Your service?",
       body: "Whether you want to learn more, request a demo, or explore partnership opportunities — we are here. Fill in your details and we will be in touch within 24 hours.",
       cta: "Send My Request",
       fields: {
@@ -196,7 +196,7 @@ const translations: Record<Lang, Translations> = {
       },
     },
     footer: {
-      tagline: "Health & Wealth Through Pure Water",
+      tagline: "Health & Wealth Through Pure service",
       privacy: "Privacy Policy",
       terms: "Terms",
       contact: "Contact",
@@ -232,8 +232,8 @@ const translations: Record<Lang, Translations> = {
     },
     product: {
       label: "TEKNOLOGIN",
-      h2: "Världens Mest Avancerade Vattenjonisator — av Enagic",
-      body: "Detta medicinsk-klassade joniseringssystem från Enagic som omvandlar vanligt kranvatten till väterik, alkaliskt vatten — kliniskt visat att stödja hydrering, cellulär hälsa och återhämtning.",
+      h2: "Världens Mest Avancerade Vattenjonisator — av TWT Partner",
+      body: "Detta medicinsk-klassade joniseringssystem från TWT Partner som omvandlar vanligt kranvatten till väterik, alkaliskt vatten — kliniskt visat att stödja hydrering, cellulär hälsa och återhämtning.",
       cta: "Begär Priser & Information",
       features: [
         {
@@ -250,7 +250,7 @@ const translations: Record<Lang, Translations> = {
         },
         {
           title: "Certifierat & Pålitligt",
-          body: "Enagic är ISO 9001, 14001 & 13485-certifierat. Det är registrerat som en medicinsk enhet i Japan.",
+          body: "TWT Partner är ISO 9001, 14001 & 13485-certifierat. Det är registrerat som en medicinsk enhet i Japan.",
         },
       ],
     },
@@ -363,8 +363,8 @@ const translations: Record<Lang, Translations> = {
     },
     product: {
       label: "LA TECNOLOGÍA",
-      h2: "El Ionizador de Agua Más Avanzado del Mundo — por Enagic",
-      body: "Este sistema de ionización de grado médico de Enagic que transforma el agua corriente del grifo en agua alcalina rica en hidrógeno — clínicamente demostrado para apoyar la hidratación, la salud celular y la recuperación.",
+      h2: "El Ionizador de Agua Más Avanzado del Mundo — por TWT Partner",
+      body: "Este sistema de ionización de grado médico de TWT Partner que transforma el agua corriente del grifo en agua alcalina rica en hidrógeno — clínicamente demostrado para apoyar la hidratación, la salud celular y la recuperación.",
       cta: "Solicitar Precios e Información",
       features: [
         {
@@ -381,7 +381,7 @@ const translations: Record<Lang, Translations> = {
         },
         {
           title: "Certificado y Confiable",
-          body: "Enagic está certificado ISO 9001, 14001 y 13485. Está registrado como dispositivo médico en Japón.",
+          body: "TWT Partner está certificado ISO 9001, 14001 y 13485. Está registrado como dispositivo médico en Japón.",
         },
       ],
     },

@@ -5,6 +5,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Send, CheckCircle, Shield } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 function useReveal(delay = 0) {
   const ref = useRef<HTMLDivElement>(null);
@@ -47,14 +48,32 @@ export default function ContactSection() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submitLeadMutation = trpc.leads.submit.useMutation();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate form submission
-    setTimeout(() => {
+    
+    try {
+      const result = await submitLeadMutation.mutateAsync({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        businessType: form.type,
+        message: form.message,
+      });
+      
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        alert(result.error || "Failed to submit form");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      alert("An error occurred. Please try again.");
+    } finally {
       setLoading(false);
-      setSubmitted(true);
-    }, 1200);
+    }
   };
 
   const inputStyle: React.CSSProperties = {

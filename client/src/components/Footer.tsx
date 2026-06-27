@@ -5,6 +5,7 @@
 import { useLang } from "@/contexts/LanguageContext";
 
 const LOGO_URL = "/manus-storage/veritas-logo_f18560f5.png";
+const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
 
 export default function Footer() {
   const { t } = useLang();
@@ -40,6 +41,11 @@ export default function Footer() {
                 {t.footer.tagline}
               </div>
             </div>
+            <img
+              src={TWT_LOGO_URL}
+              alt="TWT Partner"
+              className="w-12 h-auto object-contain ml-auto"
+            />
           </div>
 
           {/* Links */}
@@ -78,9 +84,9 @@ export default function Footer() {
             </p>
             <p
               className="font-body text-xs mt-1"
-              style={{ color: "oklch(0.32 0.03 290)" }}
+              style={{ color: "oklch(0.60 0.08 290)" }}
             >
-              Powered by Enagic · Cloudflare Hosted
+              Powered by <span style={{ fontWeight: "600" }}>TWT Partner</span> · Cloudflare Hosted
             </p>
           </div>
         </div>

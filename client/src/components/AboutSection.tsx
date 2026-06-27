@@ -67,7 +67,7 @@ export default function AboutSection() {
                   background: "oklch(0.14 0.10 290 / 0.9)",
                 }}
               >
-                {/* Logo watermark */}
+                {/* Logo servicemark */}
                 <div className="flex justify-center mb-8">
                   <img
                     src={LOGO_URL}
@@ -174,7 +174,7 @@ export default function AboutSection() {
               style={{ borderColor: "oklch(1 0 0 / 0.08)" }}
             >
               {[
-                { value: "Enagic", label: "Water System" },
+                { value: "TWT Partner", label: "service System" },
                 { value: "3", label: "Languages" },
                 { value: "8+", label: "Industries Served" },
               ].map((stat) => (
