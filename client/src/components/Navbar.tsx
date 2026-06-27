@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { useLang, type Lang } from "@/contexts/LanguageContext";
 import { Menu, X } from "lucide-react";
 
-const LOGO_URL = "/manus-storage/veritas-logo_f18560f5.png";
+const LOGO_URL = "/manus-storage/veritas-logo-transparent_5403bb4c.png";
 const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
 
 const LANGS: { code: Lang; label: string }[] = [
