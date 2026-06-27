@@ -1,12 +1,14 @@
 /**
  * Footer — Veritas of Grace
- * Clean footer with logo, tagline, links, social media icons, and copyright.
+ * Clean footer with logo, tagline, links, social media icons, WhatsApp button, and copyright.
  */
 import { useLang } from "@/contexts/LanguageContext";
-import { Instagram, Facebook, Linkedin, Music } from "lucide-react";
+import { Instagram, Facebook, Linkedin, Music, MessageCircle } from "lucide-react";
 
 const LOGO_URL = "/manus-storage/veritas-logo-transparent_5403bb4c.png";
 const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
+const WHATSAPP_NUMBER = "+34644038873";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, "")}?text=Hello%20Veritas%20of%20Grace%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services.`;
 
 const SOCIAL_LINKS = [
   {
@@ -115,9 +117,41 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Social Media Icons */}
+        {/* WhatsApp Button & Social Media Icons */}
         <div className="border-t pt-8" style={{ borderColor: "oklch(1 0 0 / 0.06)" }}>
-          <div className="flex justify-center items-center gap-6">
+          <div className="flex justify-center items-center gap-4 flex-wrap">
+            {/* WhatsApp Button */}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contact us on WhatsApp"
+              className="px-4 py-2 rounded-full transition-all duration-200 flex items-center gap-2 font-body text-sm font-medium"
+              style={{
+                color: "oklch(0.97 0.01 290)",
+                background: "linear-gradient(135deg, oklch(0.72 0.12 75), oklch(0.65 0.10 60))",
+                border: "1px solid oklch(0.72 0.12 75)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-2px)";
+                e.currentTarget.style.boxShadow = "0 8px 20px oklch(0.72 0.12 75 / 0.3)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow = "none";
+              }}
+            >
+              <MessageCircle size={18} />
+              <span>Message on WhatsApp</span>
+            </a>
+
+            {/* Divider */}
+            <div
+              className="h-6 w-px"
+              style={{ background: "oklch(1 0 0 / 0.1)" }}
+            />
+
+            {/* Social Icons */}
             {SOCIAL_LINKS.map((social) => {
               const Icon = social.icon;
               return (
