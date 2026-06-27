@@ -107,7 +107,7 @@ const translations: Record<Lang, Translations> = {
       body2:
         "Our mission is to distribute not just products, but ideas. We partner with the community — together we thrive. Whether you are an aesthetic clinic seeking the purest service for treatments, a hotel committed to guest wellness, or a family ready to invest in their health — Veritas of Grace is your trusted partner.",
       quote:
-        "My mission is to show what today's technology can do for us — without surgeries or strong medicines.",
+        "My mission is to demonstrate how far medical and aesthetic technology has evolved. We can overcome illness without unnecessary or harmful medications. We can achieve transformative results through advanced techniques instead of invasive surgery. All it takes is curiosity and knowledge to unlock these possibilities.",
       quoteAuthor: "Founder & Owner, Veritas of Grace",
     },
     product: {
