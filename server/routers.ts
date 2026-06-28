@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { notifyOwner } from "./_core/notification";
+import { sendAllNotifications } from "./notifications";
 
 const RAPIDFUNNEL_WEBHOOK_URL = "https://thrivewithtwtapp.com/dc/539/359986/20884010";
 
@@ -57,15 +58,28 @@ export const appRouter = router({
             };
           }
 
-          // Send owner notification
+          // Send multi-platform notifications (Telegram, Slack, Email)
           try {
-            await notifyOwner({
-              title: "New Lead Submission",
-              content: `New lead from ${input.name}\n\nEmail: ${input.email}\nPhone: ${input.phone || "Not provided"}\nBusiness Type: ${input.businessType || "Not specified"}\n\nMessage: ${input.message || "No message"}`,
-            });
+            const notificationResult = await sendAllNotifications(
+              {
+                name: input.name,
+                email: input.email,
+                phone: input.phone,
+                businessType: input.businessType,
+                message: input.message,
+              },
+              notifyOwner
+            );
+
+            if (!notificationResult.allSuccessful) {
+              console.warn(
+                "⚠️ Some notifications failed. Status:",
+                notificationResult
+              );
+            }
           } catch (notificationError) {
-            console.warn("Failed to send owner notification:", notificationError);
-            // Don't fail the lead submission if notification fails
+            console.error("❌ Notification system error:", notificationError);
+            // Don't fail the lead submission if notifications fail
           }
 
           return {
