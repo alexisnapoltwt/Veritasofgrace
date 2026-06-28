@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 import { Droplets, Zap, FlaskConical, Award } from "lucide-react";
 
-const PRODUCT_IMG = "/manus-storage/servicefall_91945ec4.jpg";
+const PRODUCT_IMG = "/manus-storage/waterfall-pure_40a617df.jpg";
 
 const ICONS = [Droplets, Zap, FlaskConical, Award];
 

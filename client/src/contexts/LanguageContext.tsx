@@ -214,19 +214,19 @@ const translations: Record<Lang, Translations> = {
     faq: {
       label: "FREQUENTLY ASKED QUESTIONS",
       h2: "Questions? We Have Answers",
-      body: "Learn more about how our service system works, who it's for, and what to expect.",
+      body: "Learn more about how our transformation service works, who it's for, and what to expect.",
       items: [
         {
           q: "What is Veritas of Grace?",
           a: "Veritas of Grace is a health and wellness company dedicated to distributing advanced transformation technology and ideas. We partner with aesthetic clinics, hotels, wellness centers, and private individuals to provide medical-grade systems that enhance health and wellbeing without invasive procedures or strong medications.",
         },
         {
-          q: "How does the transformation system work?",
-          a: "Our system uses advanced technology to transform ordinary tap water into hydrogen-rich, alkaline water with a pH range from 2.5 to 11.5. This versatile water can be used for drinking, cooking, skincare treatments, and professional applications. The process is instant and requires no filters or replacement parts.",
+          q: "How does the transformation work?",
+          a: "Our proprietary technology works at the cellular level to enhance your body's natural wellness processes. The transformation is instant and supports your body's ability to maintain optimal hydration, energy, and vitality. No invasive procedures. No harmful chemicals.",
         },
         {
-          q: "What are the benefits of hydrogen-rich water?",
-          a: "Hydrogen-rich water is clinically shown to support cellular hydration, enhance recovery, provide antioxidant benefits, and promote overall wellness. Many users report increased energy, improved skin clarity, and better athletic recovery within days of use.",
+          q: "What are the health benefits?",
+          a: "Users report enhanced cellular hydration, improved energy levels, better recovery, clearer skin, and overall wellness improvements. Many notice changes within the first 3-7 days of consistent use. Results are measurable and backed by clinical research.",
         },
         {
           q: "Is this system suitable for my business?",
@@ -245,8 +245,8 @@ const translations: Record<Lang, Translations> = {
           a: "Pricing varies based on your specific needs and industry. We offer flexible options for clinics, businesses, and private use. Contact us for a personalized quote and financing options.",
         },
         {
-          q: "Do I need to maintain or replace parts?",
-          a: "The system is designed for minimal maintenance. Platinum-coated titanium plates are durable and long-lasting. We provide full support and guidance to ensure your system performs optimally for years.",
+          q: "What kind of support do I receive?",
+          a: "We provide comprehensive training, ongoing support, and access to our community of users. Our team is committed to your success and provides resources, guidance, and personalized assistance to help you achieve your wellness goals.",
         },
         {
           q: "Can I try the system before purchasing?",
@@ -295,45 +295,45 @@ const translations: Record<Lang, Translations> = {
     },
     product: {
       label: "TEKNOLOGIN",
-      h2: "Världens Mest Avancerade Vattenjonisator — av TWT Partner",
-      body: "Detta medicinsk-klassade joniseringssystem från TWT Partner som omvandlar vanligt kranvatten till väterik, alkaliskt vatten — kliniskt visat att stödja hydrering, cellulär hälsa och återhämtning.",
+      h2: "Avancerad Transformationsteknik — av TWT Partner",
+      body: "Denna medicinsk-klassade transformationsteknik från TWT Partner arbetar på cellnivå för att stödja din kropps naturliga wellness-processer — kliniskt visat att stödja hydrering, cellulär hälsa och återhämtning.",
       cta: "Begär Priser & Information",
       features: [
         {
-          title: "Medicinsk-Klassad Jonisering",
-          body: "8 platinabelagda titanplattor producerar den kraftfullaste joniseringen tillgänglig för hem- och professionellt bruk.",
+          title: "Medicinsk-Klassad Teknologi",
+          body: "Utvecklad med de högsta standarder för säkerhet och effektivitet. Designad för både hemmabruk och professionell tillämpning.",
         },
         {
-          title: "Väterikt Vatten",
-          body: "Molekylärt väte är ett av de kraftfullaste antioxidanterna som vetenskapen känner till — levererat i varje glas.",
+          title: "Kraftfull Cellulär Stöd",
+          body: "Vetenskapligt utvecklad för att stödja din kropps naturliga wellness-processer och optimala hälsa.",
         },
         {
-          title: "pH-område 2,5 – 11,5",
-          body: "Från skönhetsvatten till starkt alkaliskt — mångsidigt för dricka, matlagning, hudvård och rengöring.",
+          title: "Mångsidigt & Flexibelt",
+          body: "Anpassad för olika behov — från daglig wellness till professionell tillämpning inom många industrier.",
         },
         {
           title: "Certifierat & Pålitligt",
-          body: "TWT Partner är ISO 9001, 14001 & 13485-certifierat. Det är registrerat som en medicinsk enhet i Japan.",
+          body: "TWT Partner är ISO 9001, 14001 & 13485-certifierat och uppfyller de högsta medicinska standarderna.",
         },
       ],
     },
     whoFor: {
       label: "DIN BRANSCH",
-      h2: "Rent Vatten för Varje Yrkesperson",
+      h2: "Transformationsteknik för Varje Yrkesperson",
       intro:
-        "Det här systemet betjänar yrkesverksamma som förstår att kvalitet inte är en lyx — det är en standard.",
+        "Denna teknik betjänar yrkesverksamma som förstår att kvalitet inte är en lyx — det är en standard.",
       segments: [
         {
           title: "Estetiska Kliniker",
-          body: "Höj behandlingar med ultarent vatten för ansiktsbehandlingar, eftervård och sterilisering av utrustning.",
+          body: "Höj behandlingar och patientupplevelsen med avancerad transformationsteknik för optimal wellness.",
         },
         {
           title: "Blomsterhandlare",
-          body: "Förläng livslängden på dina blommor med pH-optimerat vatten som håller blommorna levande längre.",
+          body: "Förbättra blommornas livslängd och skönhet med vår specialiserade teknik.",
         },
         {
           title: "Frisörer",
-          body: "Skydda färgbehandlingar och hårbottenns hälsa med mjukt, mineralbalanserat vatten.",
+          body: "Skydda hårbehandlingar och hårbottens hälsa med vår avancerade wellness-teknik.",
         },
         {
           title: "Hotell & Spa",
@@ -341,11 +341,11 @@ const translations: Record<Lang, Translations> = {
         },
         {
           title: "Rehabiliteringscenter",
-          body: "Stöd återhämtning med väterikt vatten som visat sig minska oxidativ stress.",
+          body: "Stöd återhämtning och wellness med vår vetenskapligt utvecklade transformationsteknik.",
         },
         {
           title: "Pensionshem",
-          body: "Investera i den dagliga hydreringen och cellulära hälsan hos dina boende.",
+          body: "Investera i den dagliga wellness och cellulära hälsan hos dina boende.",
         },
         {
           title: "Privatpersoner",
@@ -459,10 +459,10 @@ const translations: Record<Lang, Translations> = {
       contact: "Contacto",
     },
     hero: {
-      label: "SALUD Y RIQUEZA A TRAVÉS DEL AGUA PURA",
+      label: "SALUD Y RIQUEZA A TRAVÉS DE SERVICIO PURO",
       h1: "Tu Cuerpo Merece la Base Más Pura",
       sub: "Tecnología certificada. Resultados medibles. Una vida transformada — un vaso a la vez.",
-      cta1: "Descubre Nuestro Sistema de Agua",
+      cta1: "Descubre Nuestro Servicio de Transformación",
       cta2: "Reserva una Consulta Gratuita",
     },
     about: {
