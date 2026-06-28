@@ -4,7 +4,7 @@
  */
 import { useState, useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
-import { Send, CheckCircle, Shield } from "lucide-react";
+import { Send, CheckCircle, Shield, Calendar } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 
 function useReveal(delay = 0) {
@@ -151,7 +151,7 @@ export default function ContactSection() {
             </p>
 
             {/* Contact info cards */}
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4 mb-8">
               {[
                 { label: "Response Time", value: "Within 24 hours" },
                 { label: "Languages", value: "English · Swedish · Spanish" },
@@ -181,6 +181,21 @@ export default function ContactSection() {
                 </div>
               ))}
             </div>
+
+            {/* Book Consultation Button */}
+            <a
+              href="https://calendar.google.com/calendar/u/0/r/eventedit?text=Consultation%20with%20Veritas%20of%20Grace&details=Schedule%20a%20consultation%20to%20discuss%20your%20health%20and%20wellness%20goals.&location=Virtual%20Meeting&trp=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg"
+              style={{
+                background: "linear-gradient(135deg, oklch(0.72 0.12 75) 0%, oklch(0.68 0.10 70) 100%)",
+                color: "oklch(0.10 0.07 290)",
+              }}
+            >
+              <Calendar size={18} />
+              Book a Consultation
+            </a>
           </div>
 
           {/* Right — Form */}
