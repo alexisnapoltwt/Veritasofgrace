@@ -88,7 +88,7 @@ const translations: Record<Lang, Translations> = {
     nav: {
       home: "Home",
       about: "About",
-      product: "Our System",
+      product: "Service",
       business: "For Your Business",
       contact: "Contact",
     },
@@ -96,7 +96,7 @@ const translations: Record<Lang, Translations> = {
       label: "HEALTH & WEALTH THROUGH PURE service",
       h1: "Your Body Deserves the Purest Foundation",
       sub: "Certified technology. Measurable results. A life transformed — one glass at a time.",
-      cta1: "Discover Our service System",
+      cta1: "Discover Our Service",
       cta2: "Book a Free Consultation",
     },
     about: {
@@ -271,15 +271,15 @@ const translations: Record<Lang, Translations> = {
     nav: {
       home: "Hem",
       about: "Om Oss",
-      product: "Vårt System",
+      product: "Service",
       business: "För Ditt Företag",
       contact: "Kontakt",
     },
     hero: {
-      label: "HÄLSA & VÄLSTÅND GENOM RENT VATTEN",
+      label: "HÄLSA & VÄLSTÅND GENOM REN SERVICE",
       h1: "Din Kropp Förtjänar Den Renaste Grunden",
       sub: "Certifierad teknologi. Mätbara resultat. Ett liv förändrat — ett glas i taget.",
-      cta1: "Upptäck Vårt Vattensystem",
+      cta1: "Upptäck Vår Service",
       cta2: "Boka en Gratis Konsultation",
     },
     about: {
@@ -454,7 +454,7 @@ const translations: Record<Lang, Translations> = {
     nav: {
       home: "Inicio",
       about: "Sobre Nosotros",
-      product: "Nuestro Sistema",
+      product: "Servicio",
       business: "Para Tu Negocio",
       contact: "Contacto",
     },
@@ -462,7 +462,7 @@ const translations: Record<Lang, Translations> = {
       label: "SALUD Y RIQUEZA A TRAVÉS DE SERVICIO PURO",
       h1: "Tu Cuerpo Merece la Base Más Pura",
       sub: "Tecnología certificada. Resultados medibles. Una vida transformada — un vaso a la vez.",
-      cta1: "Descubre Nuestro Servicio de Transformación",
+      cta1: "Descubre Nuestro Servicio",
       cta2: "Reserva una Consulta Gratuita",
     },
     about: {

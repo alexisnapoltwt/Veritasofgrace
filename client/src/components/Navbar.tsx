@@ -59,17 +59,12 @@ export default function Navbar() {
     >
       <div className="container">
         <nav className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
+          {/* Logo - Text Only */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-            className="flex items-center gap-3 group"
+            className="group"
           >
-            <img
-              src={LOGO_URL}
-              alt="Veritas of Grace"
-              className="h-10 w-10 lg:h-12 lg:w-12 object-contain transition-transform duration-300 group-hover:scale-105"
-            />
             <div className="hidden sm:block">
               <div
                 className="font-display text-lg font-semibold leading-tight"
@@ -81,11 +76,9 @@ export default function Navbar() {
                 Health & Wealth
               </div>
             </div>
-            <img
-              src={TWT_LOGO_URL}
-              alt="TWT Partner"
-              className="h-8 w-auto object-contain ml-2 lg:ml-4 transition-transform duration-300 group-hover:scale-105"
-            />
+            <div className="sm:hidden font-display text-base font-semibold" style={{ color: "oklch(0.85 0.09 75)" }}>
+              VOG
+            </div>
           </a>
 
           {/* Desktop Nav Links */}

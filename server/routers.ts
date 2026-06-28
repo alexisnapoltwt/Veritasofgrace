@@ -3,6 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { notifyOwner } from "./_core/notification";
 
 const RAPIDFUNNEL_WEBHOOK_URL = "https://thrivewithtwtapp.com/dc/539/359986/20884010";
 
@@ -54,6 +55,17 @@ export const appRouter = router({
               success: false,
               error: "Failed to submit lead. Please try again.",
             };
+          }
+
+          // Send owner notification
+          try {
+            await notifyOwner({
+              title: "New Lead Submission",
+              content: `New lead from ${input.name}\n\nEmail: ${input.email}\nPhone: ${input.phone || "Not provided"}\nBusiness Type: ${input.businessType || "Not specified"}\n\nMessage: ${input.message || "No message"}`,
+            });
+          } catch (notificationError) {
+            console.warn("Failed to send owner notification:", notificationError);
+            // Don't fail the lead submission if notification fails
           }
 
           return {
