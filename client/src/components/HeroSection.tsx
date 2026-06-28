@@ -135,9 +135,9 @@ export default function HeroSection() {
                 {t.hero.cta1}
                 <ArrowRight size={16} />
               </button>
-              <button onClick={scrollToContact} className="btn-ghost-gold">
+              <a href="/book" className="btn-ghost-gold inline-flex items-center justify-center">
                 {t.hero.cta2}
-              </button>
+              </a>
             </div>
 
             {/* Trust badges */}

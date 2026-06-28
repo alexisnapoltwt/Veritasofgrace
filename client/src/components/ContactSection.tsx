@@ -184,9 +184,7 @@ export default function ContactSection() {
 
             {/* Book Consultation Button */}
             <a
-              href="https://calendar.google.com/calendar/u/0/r/eventedit?text=Consultation%20with%20Veritas%20of%20Grace&details=Schedule%20a%20consultation%20to%20discuss%20your%20health%20and%20wellness%20goals.&location=Virtual%20Meeting&trp=true"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/book"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg"
               style={{
                 background: "linear-gradient(135deg, oklch(0.72 0.12 75) 0%, oklch(0.68 0.10 70) 100%)",
