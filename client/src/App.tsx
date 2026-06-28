@@ -10,12 +10,14 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
+import Booking from "./pages/Booking";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/book"} component={Booking} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

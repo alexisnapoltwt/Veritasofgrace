@@ -33,12 +33,17 @@ export default function Navbar() {
     { label: t.nav.product, href: "#product" },
     { label: t.nav.business, href: "#who-for" },
     { label: t.nav.contact, href: "#contact" },
+    { label: "Book", href: "/book" },
   ];
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("/")) {
+      window.location.href = href;
+    } else {
+      const el = document.querySelector(href);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
