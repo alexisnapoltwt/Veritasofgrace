@@ -5,7 +5,7 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 
-const FOUNDER_PHOTO_URL = "/manus-storage/founder-photo_71a70d3b.png";
+const FOUNDER_PHOTO_URL = "/manus-storage/founder-photo-clean_51005d4f.png";
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
