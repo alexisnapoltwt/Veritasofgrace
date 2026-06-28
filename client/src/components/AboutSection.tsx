@@ -5,7 +5,7 @@
 import { useEffect, useRef } from "react";
 import { useLang } from "@/contexts/LanguageContext";
 
-const LOGO_URL = "/manus-storage/veritas-logo_f18560f5.png";
+const FOUNDER_PHOTO_URL = "/manus-storage/founder-photo_71a70d3b.png";
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -67,13 +67,13 @@ export default function AboutSection() {
                   background: "oklch(0.14 0.10 290 / 0.9)",
                 }}
               >
-                {/* Logo servicemark */}
+                {/* Founder Photo */}
                 <div className="flex justify-center mb-8">
                   <img
-                    src={LOGO_URL}
-                    alt="Veritas of Grace"
-                    className="w-40 h-40 object-contain"
-                    style={{ opacity: 0.9 }}
+                    src={FOUNDER_PHOTO_URL}
+                    alt="Founder - Certified Aesthetic Engineer"
+                    className="w-48 h-64 object-cover rounded-lg"
+                    style={{ opacity: 0.95 }}
                   />
                 </div>
 
