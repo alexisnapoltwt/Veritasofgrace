@@ -59,12 +59,19 @@ export default function Navbar() {
     >
       <div className="container">
         <nav className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo - Text Only */}
+          {/* Logo with Image and Text */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-            className="group"
+            className="group flex items-center gap-3"
           >
+            {/* Logo Image */}
+            <img
+              src={LOGO_URL}
+              alt="Veritas of Grace"
+              className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
+            />
+            {/* Logo Text */}
             <div className="hidden sm:block">
               <div
                 className="font-display text-lg font-semibold leading-tight"
@@ -98,8 +105,22 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Right: Language Switcher + CTA */}
+          {/* Right: Social + Language Switcher + CTA */}
           <div className="hidden lg:flex items-center gap-4">
+            {/* TWT Logo Link */}
+            <a
+              href="https://x.com/veritasofgrace"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity duration-200 hover:opacity-80"
+              aria-label="Follow us on X (Twitter)"
+            >
+              <img
+                src={TWT_LOGO_URL}
+                alt="X (Twitter)"
+                className="h-5 w-5 object-contain"
+              />
+            </a>
             {/* Language Switcher */}
             <div className="flex items-center gap-1">
               {LANGS.map((l, i) => (
