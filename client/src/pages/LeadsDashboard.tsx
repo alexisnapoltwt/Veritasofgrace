@@ -290,22 +290,33 @@ export default function LeadsDashboard() {
                         <td style={{ padding: "1rem", color: "oklch(0.92 0.03 290)", fontSize: "0.875rem" }}>{lead.email}</td>
                         <td style={{ padding: "1rem", color: "oklch(0.92 0.03 290)", fontSize: "0.875rem" }}>{lead.businessType}</td>
                         <td style={{ padding: "1rem" }}>
-                          <div
+                          <select
+                            value={lead.status}
+                            onChange={(e) => {
+                              updateStatusMutation.mutate({
+                                id: lead.id,
+                                status: e.target.value as LeadStatus,
+                              });
+                            }}
+                            disabled={updateStatusMutation.isPending}
                             style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              gap: "0.5rem",
-                              padding: "0.25rem 0.75rem",
+                              padding: "0.5rem 0.75rem",
                               background: `${statusConfig[lead.status as LeadStatus]?.color}20`,
                               color: statusConfig[lead.status as LeadStatus]?.color,
+                              border: `1px solid ${statusConfig[lead.status as LeadStatus]?.color}`,
                               borderRadius: "0.25rem",
                               fontSize: "0.75rem",
                               fontWeight: 500,
+                              cursor: "pointer",
+                              opacity: updateStatusMutation.isPending ? 0.6 : 1,
                             }}
                           >
-                            {statusConfig[lead.status as LeadStatus]?.icon}
-                            {statusConfig[lead.status as LeadStatus]?.label}
-                          </div>
+                            {Object.entries(statusConfig).map(([key, config]) => (
+                              <option key={key} value={key}>
+                                {config.label}
+                              </option>
+                            ))}
+                          </select>
                         </td>
                         <td style={{ padding: "1rem", color: "oklch(0.65 0.05 290)", fontSize: "0.875rem" }}>
                           {new Date(lead.createdAt).toLocaleDateString()}
@@ -322,9 +333,12 @@ export default function LeadsDashboard() {
                               fontSize: "0.75rem",
                               fontWeight: 500,
                               cursor: "pointer",
+                              transition: "opacity 0.2s",
                             }}
+                            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
+                            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
                           >
-                            View
+                            Notes
                           </button>
                         </td>
                       </tr>
