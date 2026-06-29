@@ -199,6 +199,7 @@ export default function ContactSection() {
         phone: form.phone.trim(),
         businessType: form.type,
         message: form.message.trim(),
+        gdprConsent: form.gdprConsent,
       });
 
       if (result.success) {

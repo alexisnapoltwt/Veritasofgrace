@@ -86,6 +86,11 @@ export const appRouter = router({
               (val) => !val || val.length <= 1000,
               "Message must not exceed 1000 characters"
             ),
+          gdprConsent: z.boolean()
+            .refine(
+              (val) => val === true,
+              "You must accept the privacy policy to continue"
+            ),
         })
       )
       .mutation(async ({ input, ctx }) => {
