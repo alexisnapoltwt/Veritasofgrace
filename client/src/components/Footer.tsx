@@ -3,33 +3,33 @@
  * Clean footer with logo, tagline, links, social media icons, WhatsApp button, and copyright.
  */
 import { useLang } from "@/contexts/LanguageContext";
-import { Instagram, Facebook, Linkedin, Music, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 
 const LOGO_URL = "/manus-storage/veritas-logo-transparent_5403bb4c.png";
 const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
+const INSTAGRAM_LOGO_URL = "/manus-storage/instagram-logo_c2f4a8b1.webp";
+const FACEBOOK_LOGO_URL = "/manus-storage/facebook-logo_d1e5b9c2.webp";
 const WHATSAPP_NUMBER = "+34644038873";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, "")}?text=Hello%20Veritas%20of%20Grace%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20services.`;
 
 const SOCIAL_LINKS = [
   {
+    name: "Twitter",
+    url: "https://x.com/veritasofgrace",
+    icon: TWT_LOGO_URL,
+    isImage: true,
+  },
+  {
     name: "Instagram",
-    url: "https://www.instagram.com/veritasofgrace?igh=enlnyw9ld2k4z3jv",
-    icon: Instagram,
+    url: "https://instagram.com/veritasofgrace",
+    icon: INSTAGRAM_LOGO_URL,
+    isImage: true,
   },
   {
     name: "Facebook",
-    url: "https://www.facebook.com/veritasofgrace/",
-    icon: Facebook,
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/veritasofgrace",
-    icon: Linkedin,
-  },
-  {
-    name: "TikTok",
-    url: "https://tiktok.com/@veritasofgrace",
-    icon: Music,
+    url: "https://facebook.com/veritasofgrace",
+    icon: FACEBOOK_LOGO_URL,
+    isImage: true,
   },
 ];
 
@@ -152,34 +152,22 @@ export default function Footer() {
             />
 
             {/* Social Icons */}
-            {SOCIAL_LINKS.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="p-2 rounded-full transition-all duration-200"
-                  style={{
-                    color: "oklch(0.60 0.08 290)",
-                    background: "oklch(0.15 0.09 290)",
-                    border: "1px solid oklch(1 0 0 / 0.06)",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = "oklch(0.97 0.01 290)";
-                    e.currentTarget.style.background = "oklch(0.72 0.12 75)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "oklch(0.60 0.08 290)";
-                    e.currentTarget.style.background = "oklch(0.15 0.09 290)";
-                  }}
-                >
-                  <Icon size={20} />
-                </a>
-              );
-            })}
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.name}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Follow us on ${social.name}`}
+                className="transition-opacity duration-200 hover:opacity-80"
+              >
+                <img
+                  src={social.icon}
+                  alt={social.name}
+                  className="h-6 w-6 object-contain"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>
