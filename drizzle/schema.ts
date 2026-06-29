@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, decimal, boolean } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -49,3 +49,78 @@ export const leads = mysqlTable("leads", {
 
 export type Lead = typeof leads.$inferSelect;
 export type InsertLead = typeof leads.$inferInsert;
+
+/**
+ * Telegram message queue for reliable delivery with retry logic.
+ * Stores messages that need to be sent or have failed.
+ */
+export const telegramQueue = mysqlTable("telegramQueue", {
+  id: int("id").autoincrement().primaryKey(),
+  leadId: int("leadId").references(() => leads.id),
+  messageText: text("messageText").notNull(),
+  status: mysqlEnum("status", ["pending", "sent", "failed", "abandoned"]).default("pending").notNull(),
+  attempts: int("attempts").default(0).notNull(),
+  maxAttempts: int("maxAttempts").default(3).notNull(),
+  nextRetryAt: timestamp("nextRetryAt").notNull(),
+  lastError: text("lastError"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  sentAt: timestamp("sentAt"),
+});
+
+export type TelegramQueue = typeof telegramQueue.$inferSelect;
+export type InsertTelegramQueue = typeof telegramQueue.$inferInsert;
+
+/**
+ * Telegram metrics for monitoring bot performance and health.
+ */
+export const telegramMetrics = mysqlTable("telegramMetrics", {
+  id: int("id").autoincrement().primaryKey(),
+  totalSent: int("totalSent").default(0).notNull(),
+  totalFailed: int("totalFailed").default(0).notNull(),
+  totalRetried: int("totalRetried").default(0).notNull(),
+  averageDeliveryTime: int("averageDeliveryTime").default(0).notNull(),
+  successRate: varchar("successRate", { length: 10 }).default("100.00").notNull(),
+  lastSentAt: timestamp("lastSentAt"),
+  lastFailureAt: timestamp("lastFailureAt"),
+  lastUpdatedAt: timestamp("lastUpdatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TelegramMetrics = typeof telegramMetrics.$inferSelect;
+export type InsertTelegramMetrics = typeof telegramMetrics.$inferInsert;
+
+/**
+ * Telegram message templates for customizable notifications.
+ */
+export const telegramTemplates = mysqlTable("telegramTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull().unique(),
+  description: text("description"),
+  content: text("content").notNull(),
+  variables: text("variables"), // JSON array of variable names
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type TelegramTemplate = typeof telegramTemplates.$inferSelect;
+export type InsertTelegramTemplate = typeof telegramTemplates.$inferInsert;
+
+/**
+ * Telegram callback actions log for tracking user interactions.
+ */
+export const telegramCallbacks = mysqlTable("telegramCallbacks", {
+  id: int("id").autoincrement().primaryKey(),
+  leadId: int("leadId").references(() => leads.id),
+  callbackData: varchar("callbackData", { length: 255 }).notNull(),
+  action: varchar("action", { length: 50 }).notNull(),
+  actionValue: varchar("actionValue", { length: 255 }),
+  userId: varchar("userId", { length: 100 }),
+  result: mysqlEnum("result", ["success", "failed", "pending"]).default("pending").notNull(),
+  errorMessage: text("errorMessage"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  processedAt: timestamp("processedAt"),
+});
+
+export type TelegramCallback = typeof telegramCallbacks.$inferSelect;
+export type InsertTelegramCallback = typeof telegramCallbacks.$inferInsert;

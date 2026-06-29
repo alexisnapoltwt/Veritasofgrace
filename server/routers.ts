@@ -6,6 +6,7 @@ import { notifyOwner } from "./_core/notification";
 import { sendAllNotifications } from "./notifications";
 import { COOKIE_NAME } from "@shared/const";
 import { createLead, getLeads, getLeadById, updateLeadStatus, getLeadCount } from "./db";
+import { handleTelegramCallback, getMetrics, processQueuedMessages } from "./telegram";
 
 const RAPIDFUNNEL_WEBHOOK_URL = "https://thrivewithtwtapp.com/dc/539/359986/20884010";
 
@@ -255,8 +256,60 @@ export const appRouter = router({
         closed: closedCount,
         spam: spamCount,
       };
+        }),
+  }),
+
+  telegram: router({
+    webhook: publicProcedure
+      .input(
+        z.object({
+          update_id: z.number(),
+          callback_query: z.object({
+            id: z.string(),
+            from: z.object({
+              id: z.number(),
+              first_name: z.string(),
+            }),
+            data: z.string(),
+            message: z.object({
+              message_id: z.number(),
+              chat: z.object({ id: z.number() }),
+            }).optional(),
+          }).optional(),
+        })
+      )
+      .mutation(async ({ input }) => {
+        if (!input.callback_query) {
+          return { ok: true };
+        }
+
+        const success = await handleTelegramCallback(input.callback_query);
+        return { ok: success };
+      }),
+
+    metrics: protectedProcedure.query(async ({ ctx }) => {
+      if (ctx.user?.role !== "admin") {
+        throw new Error("Unauthorized");
+      }
+
+      const metrics = await getMetrics();
+      return metrics || {
+        totalSent: 0,
+        totalFailed: 0,
+        totalRetried: 0,
+        averageDeliveryTime: 0,
+        successRate: "0.00",
+      };
+    }),
+
+    processQueue: protectedProcedure.mutation(async ({ ctx }) => {
+      if (ctx.user?.role !== "admin") {
+        throw new Error("Unauthorized");
+      }
+
+      const result = await processQueuedMessages();
+      return result;
     }),
   }),
 });
-
 export type AppRouter = typeof appRouter;

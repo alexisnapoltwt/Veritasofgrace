@@ -11,6 +11,7 @@ export interface LeadNotificationData {
   phone?: string;
   businessType?: string;
   message?: string;
+  id?: string;
 }
 
 /**
@@ -58,6 +59,46 @@ function escapeHtml(text: string): string {
 }
 
 /**
+ * Build interactive keyboard markup for Telegram buttons
+ */
+function buildTelegramKeyboard(leadId: string) {
+  return {
+    inline_keyboard: [
+      [
+        {
+          text: "✅ Contacted",
+          callback_data: `lead_contacted_${leadId}`,
+        },
+        {
+          text: "⭐ Qualified",
+          callback_data: `lead_qualified_${leadId}`,
+        },
+      ],
+      [
+        {
+          text: "🔴 Rejected",
+          callback_data: `lead_rejected_${leadId}`,
+        },
+        {
+          text: "📋 View Details",
+          callback_data: `lead_details_${leadId}`,
+        },
+      ],
+      [
+        {
+          text: "📧 Send Email",
+          callback_data: `lead_email_${leadId}`,
+        },
+        {
+          text: "📅 Schedule Call",
+          callback_data: `lead_schedule_${leadId}`,
+        },
+      ],
+    ],
+  };
+}
+
+/**
  * Send notification to Telegram
  */
 export async function sendTelegramNotification(lead: LeadNotificationData): Promise<boolean> {
@@ -69,6 +110,7 @@ export async function sendTelegramNotification(lead: LeadNotificationData): Prom
   try {
     const url = `https://api.telegram.org/bot${ENV.telegramBotToken}/sendMessage`;
     const message = formatTelegramMessage(lead);
+    const keyboard = lead.id ? buildTelegramKeyboard(lead.id) : undefined;
 
     const response = await fetch(url, {
       method: "POST",
@@ -77,6 +119,7 @@ export async function sendTelegramNotification(lead: LeadNotificationData): Prom
         chat_id: ENV.telegramChatId,
         text: message,
         parse_mode: "HTML",
+        ...(keyboard && { reply_markup: keyboard }),
       }),
     });
 
@@ -86,7 +129,7 @@ export async function sendTelegramNotification(lead: LeadNotificationData): Prom
       return false;
     }
 
-    console.log("✅ Telegram notification sent successfully");
+    console.log("✅ Telegram notification sent successfully with interactive buttons");
     return true;
   } catch (error) {
     console.error("❌ Telegram notification error:", error);
