@@ -1,0 +1,39 @@
+{
+  "name": "Veritas of Grace - Health & Wealth Through Pure Water",
+  "short_name": "Veritas of Grace",
+  "description": "Medical-grade water ionizer technology for professionals and families. Transform your health with Enagic K8.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f1e",
+  "theme_color": "#d4a574",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/manus-storage/veritas-logo_f18560f5.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["health", "wellness", "technology"],
+  "screenshots_urls": []
+}
