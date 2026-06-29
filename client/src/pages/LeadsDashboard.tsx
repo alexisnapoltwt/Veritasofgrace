@@ -1,4 +1,4 @@
-/**
+/*
  * LeadsDashboard — Admin page for managing leads
  * View, filter, and manage all submitted leads with status tracking
  */
@@ -25,6 +25,7 @@ export default function LeadsDashboard() {
   const [selectedLead, setSelectedLead] = useState<number | null>(null);
   const [newStatus, setNewStatus] = useState<LeadStatus | "">("");
   const [notes, setNotes] = useState("");
+  const [isExporting, setIsExporting] = useState(false);
 
   // Redirect non-admins
   useEffect(() => {
@@ -44,6 +45,7 @@ export default function LeadsDashboard() {
   );
 
   const statsQuery = trpc.leads.stats.useQuery(undefined, { enabled: user?.role === "admin" });
+  const exportAllQuery = trpc.leads.exportAll.useQuery({ status: status as string | undefined }, { enabled: false });
 
   const updateStatusMutation = trpc.leads.updateStatus.useMutation({
     onSuccess: () => {
@@ -65,30 +67,43 @@ export default function LeadsDashboard() {
     });
   };
 
-  const handleExportCSV = () => {
-    if (!leadsQuery.data?.leads) return;
+  const handleExportCSV = async () => {
+    try {
+      setIsExporting(true);
+      const result = await exportAllQuery.refetch();
 
-    const headers = ["ID", "Name", "Email", "Phone", "Business Type", "Status", "Created", "Notes"];
-    const rows = leadsQuery.data.leads.map((lead: any) => [
-      lead.id,
-      lead.name,
-      lead.email,
-      lead.phone || "",
-      lead.businessType || "",
-      lead.status,
-      new Date(lead.createdAt).toLocaleDateString(),
-      lead.notes || "",
-    ]);
+      if (!result.data?.leads || result.data.leads.length === 0) {
+        alert("No leads to export");
+        return;
+      }
 
-    const csv = [headers, ...rows].map((row) => row.map((cell) => `"${cell}"`).join(",")).join("\n");
+      const headers = ["ID", "Name", "Email", "Phone", "Business Type", "Status", "Created", "Notes"];
+      const rows = result.data.leads.map((lead: any) => [
+        lead.id,
+        lead.name,
+        lead.email,
+        lead.phone || "",
+        lead.businessType || "",
+        lead.status,
+        new Date(lead.createdAt).toLocaleDateString(),
+        lead.notes || "",
+      ]);
 
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `leads-${new Date().toISOString().split("T")[0]}.csv`;
-    a.click();
-    window.URL.revokeObjectURL(url);
+      const csv = [headers, ...rows].map((row: any[]) => row.map((cell: any) => `"${cell}"`).join(",")).join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `leads-export-${new Date().toISOString().split("T")[0]}.csv`;
+      a.click();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Export failed:", error);
+      alert("Failed to export leads");
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   if (user?.role !== "admin") {
@@ -211,7 +226,7 @@ export default function LeadsDashboard() {
 
           <button
             onClick={handleExportCSV}
-            disabled={!leadsQuery.data?.leads || leadsQuery.data.leads.length === 0}
+            disabled={isExporting || (statsQuery.data && statsQuery.data.total === 0)}
             style={{
               display: "flex",
               alignItems: "center",
@@ -222,12 +237,13 @@ export default function LeadsDashboard() {
               border: "none",
               borderRadius: "0.5rem",
               fontWeight: 500,
-              cursor: "pointer",
-              opacity: !leadsQuery.data?.leads || leadsQuery.data.leads.length === 0 ? 0.5 : 1,
+              cursor: isExporting ? "not-allowed" : "pointer",
+              opacity: isExporting || (statsQuery.data && statsQuery.data.total === 0) ? 0.5 : 1,
+              transition: "all 0.2s ease",
             }}
           >
             <Download size={16} />
-            Export CSV
+            {isExporting ? "Exporting..." : "Export All CSV"}
           </button>
         </div>
 
@@ -250,24 +266,12 @@ export default function LeadsDashboard() {
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead>
                     <tr style={{ borderBottom: "1px solid oklch(1 0 0 / 0.10)" }}>
-                      <th style={{ padding: "1rem", textAlign: "left", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Name
-                      </th>
-                      <th style={{ padding: "1rem", textAlign: "left", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Email
-                      </th>
-                      <th style={{ padding: "1rem", textAlign: "left", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Business Type
-                      </th>
-                      <th style={{ padding: "1rem", textAlign: "left", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Status
-                      </th>
-                      <th style={{ padding: "1rem", textAlign: "left", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Date
-                      </th>
-                      <th style={{ padding: "1rem", textAlign: "center", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", fontWeight: 500 }}>
-                        Action
-                      </th>
+                      <th style={{ padding: "1rem", textAlign: "left", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Name</th>
+                      <th style={{ padding: "1rem", textAlign: "left", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Email</th>
+                      <th style={{ padding: "1rem", textAlign: "left", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Business</th>
+                      <th style={{ padding: "1rem", textAlign: "left", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Status</th>
+                      <th style={{ padding: "1rem", textAlign: "left", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Created</th>
+                      <th style={{ padding: "1rem", textAlign: "center", color: "oklch(0.65 0.05 290)", fontWeight: 500, fontSize: "0.875rem", textTransform: "uppercase" }}>Action</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -279,52 +283,48 @@ export default function LeadsDashboard() {
                           cursor: "pointer",
                           transition: "background 0.2s",
                         }}
-                        onMouseEnter={(e) => {
-                          (e.currentTarget as HTMLTableRowElement).style.background = "oklch(0.16 0.10 290 / 0.3)";
-                        }}
-                        onMouseLeave={(e) => {
-                          (e.currentTarget as HTMLTableRowElement).style.background = "transparent";
-                        }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = "oklch(0.16 0.10 290 / 0.4)")}
+                        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                       >
                         <td style={{ padding: "1rem", color: "oklch(0.92 0.03 290)" }}>{lead.name}</td>
-                        <td style={{ padding: "1rem", color: "oklch(0.85 0.04 290)", fontSize: "0.9rem" }}>{lead.email}</td>
-                        <td style={{ padding: "1rem", color: "oklch(0.75 0.04 290)", fontSize: "0.9rem" }}>{lead.businessType || "—"}</td>
+                        <td style={{ padding: "1rem", color: "oklch(0.92 0.03 290)", fontSize: "0.875rem" }}>{lead.email}</td>
+                        <td style={{ padding: "1rem", color: "oklch(0.92 0.03 290)", fontSize: "0.875rem" }}>{lead.businessType}</td>
                         <td style={{ padding: "1rem" }}>
                           <div
                             style={{
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "0.5rem",
-                              padding: "0.4rem 0.8rem",
-                              background: statusConfig[lead.status as LeadStatus].color + "20",
-                              color: statusConfig[lead.status as LeadStatus].color,
+                              padding: "0.25rem 0.75rem",
+                              background: `${statusConfig[lead.status as LeadStatus]?.color}20`,
+                              color: statusConfig[lead.status as LeadStatus]?.color,
                               borderRadius: "0.25rem",
-                              fontSize: "0.85rem",
+                              fontSize: "0.75rem",
                               fontWeight: 500,
                             }}
                           >
-                            {statusConfig[lead.status as LeadStatus].icon}
-                            {statusConfig[lead.status as LeadStatus].label}
+                            {statusConfig[lead.status as LeadStatus]?.icon}
+                            {statusConfig[lead.status as LeadStatus]?.label}
                           </div>
                         </td>
-                        <td style={{ padding: "1rem", color: "oklch(0.75 0.04 290)", fontSize: "0.9rem" }}>
+                        <td style={{ padding: "1rem", color: "oklch(0.65 0.05 290)", fontSize: "0.875rem" }}>
                           {new Date(lead.createdAt).toLocaleDateString()}
                         </td>
                         <td style={{ padding: "1rem", textAlign: "center" }}>
                           <button
                             onClick={() => setSelectedLead(lead.id)}
                             style={{
-                              padding: "0.4rem 0.8rem",
-                              background: "oklch(0.72 0.12 75)",
-                              color: "oklch(0.10 0.07 290)",
+                              padding: "0.5rem 1rem",
+                              background: "oklch(0.50 0.15 260)",
+                              color: "oklch(0.97 0.01 290)",
                               border: "none",
                               borderRadius: "0.25rem",
-                              fontSize: "0.85rem",
+                              fontSize: "0.75rem",
                               fontWeight: 500,
                               cursor: "pointer",
                             }}
                           >
-                            Manage
+                            View
                           </button>
                         </td>
                       </tr>
@@ -334,35 +334,43 @@ export default function LeadsDashboard() {
               </div>
 
               {/* Pagination */}
-              {leadsQuery.data.pages > 1 && (
-                <div
+              <div style={{ padding: "1rem", textAlign: "center", borderTop: "1px solid oklch(1 0 0 / 0.06)" }}>
+                <button
+                  onClick={() => setPage(Math.max(1, page - 1))}
+                  disabled={page === 1}
                   style={{
-                    padding: "1rem",
-                    borderTop: "1px solid oklch(1 0 0 / 0.06)",
-                    display: "flex",
-                    justifyContent: "center",
-                    gap: "0.5rem",
+                    padding: "0.5rem 1rem",
+                    marginRight: "0.5rem",
+                    background: page === 1 ? "oklch(0.16 0.10 290 / 0.4)" : "oklch(0.50 0.15 260)",
+                    color: "oklch(0.92 0.03 290)",
+                    border: "none",
+                    borderRadius: "0.25rem",
+                    cursor: page === 1 ? "not-allowed" : "pointer",
+                    opacity: page === 1 ? 0.5 : 1,
                   }}
                 >
-                  {Array.from({ length: leadsQuery.data.pages }, (_, i) => i + 1).map((p) => (
-                    <button
-                      key={p}
-                      onClick={() => setPage(p)}
-                      style={{
-                        padding: "0.5rem 0.75rem",
-                        background: p === page ? "oklch(0.72 0.12 75)" : "oklch(0.16 0.10 290 / 0.6)",
-                        color: p === page ? "oklch(0.10 0.07 290)" : "oklch(0.92 0.03 290)",
-                        border: "1px solid oklch(1 0 0 / 0.10)",
-                        borderRadius: "0.25rem",
-                        cursor: "pointer",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {p}
-                    </button>
-                  ))}
-                </div>
-              )}
+                  Previous
+                </button>
+                <span style={{ color: "oklch(0.65 0.05 290)", margin: "0 1rem" }}>
+                  Page {leadsQuery.data.page} of {leadsQuery.data.pages}
+                </span>
+                <button
+                  onClick={() => setPage(Math.min(leadsQuery.data.pages, page + 1))}
+                  disabled={page === leadsQuery.data.pages}
+                  style={{
+                    padding: "0.5rem 1rem",
+                    marginLeft: "0.5rem",
+                    background: page === leadsQuery.data.pages ? "oklch(0.16 0.10 290 / 0.4)" : "oklch(0.50 0.15 260)",
+                    color: "oklch(0.92 0.03 290)",
+                    border: "none",
+                    borderRadius: "0.25rem",
+                    cursor: page === leadsQuery.data.pages ? "not-allowed" : "pointer",
+                    opacity: page === leadsQuery.data.pages ? 0.5 : 1,
+                  }}
+                >
+                  Next
+                </button>
+              </div>
             </>
           ) : (
             <div style={{ padding: "2rem", textAlign: "center", color: "oklch(0.65 0.05 290)" }}>
@@ -370,126 +378,121 @@ export default function LeadsDashboard() {
             </div>
           )}
         </div>
-      </div>
 
-      {/* Status Update Modal */}
-      {selectedLead && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: "rgba(0, 0, 0, 0.5)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            zIndex: 1000,
-          }}
-          onClick={() => setSelectedLead(null)}
-        >
+        {/* Lead Detail Modal */}
+        {selectedLead && (
           <div
             style={{
-              background: "oklch(0.12 0.08 290)",
-              borderRadius: "0.75rem",
-              padding: "2rem",
-              maxWidth: "400px",
-              width: "90%",
-              border: "1px solid oklch(1 0 0 / 0.10)",
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: "oklch(0 0 0 / 0.5)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 1000,
             }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={() => setSelectedLead(null)}
           >
-            <h2 style={{ fontSize: "1.25rem", fontWeight: 600, color: "oklch(0.97 0.01 290)", marginBottom: "1.5rem" }}>
-              Update Lead Status
-            </h2>
+            <div
+              style={{
+                background: "oklch(0.12 0.08 290)",
+                borderRadius: "0.5rem",
+                padding: "2rem",
+                maxWidth: "500px",
+                width: "90%",
+                border: "1px solid oklch(1 0 0 / 0.10)",
+              }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2 style={{ color: "oklch(0.97 0.01 290)", marginBottom: "1rem" }}>Update Lead Status</h2>
 
-            <div style={{ marginBottom: "1rem" }}>
-              <label style={{ display: "block", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", marginBottom: "0.5rem", textTransform: "uppercase" }}>
-                Status
-              </label>
-              <select
-                value={newStatus}
-                onChange={(e) => setNewStatus(e.target.value as LeadStatus)}
-                style={{
-                  width: "100%",
-                  padding: "0.75rem",
-                  background: "oklch(0.16 0.10 290 / 0.6)",
-                  border: "1px solid oklch(1 0 0 / 0.10)",
-                  borderRadius: "0.5rem",
-                  color: "oklch(0.92 0.03 290)",
-                  outline: "none",
-                }}
-              >
-                <option value="">Select Status</option>
-                {Object.entries(statusConfig).map(([key, config]) => (
-                  <option key={key} value={key}>
-                    {config.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", color: "oklch(0.65 0.05 290)", marginBottom: "0.5rem", fontSize: "0.875rem" }}>
+                  Status
+                </label>
+                <select
+                  value={newStatus}
+                  onChange={(e) => setNewStatus(e.target.value as LeadStatus)}
+                  style={{
+                    width: "100%",
+                    padding: "0.75rem",
+                    background: "oklch(0.16 0.10 290 / 0.6)",
+                    border: "1px solid oklch(1 0 0 / 0.10)",
+                    borderRadius: "0.25rem",
+                    color: "oklch(0.92 0.03 290)",
+                  }}
+                >
+                  <option value="">Select Status</option>
+                  {Object.entries(statusConfig).map(([key, config]) => (
+                    <option key={key} value={key}>
+                      {config.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-            <div style={{ marginBottom: "1.5rem" }}>
-              <label style={{ display: "block", fontSize: "0.85rem", color: "oklch(0.65 0.06 290)", marginBottom: "0.5rem", textTransform: "uppercase" }}>
-                Notes
-              </label>
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Add any notes about this lead..."
-                style={{
-                  width: "100%",
-                  padding: "0.75rem",
-                  background: "oklch(0.16 0.10 290 / 0.6)",
-                  border: "1px solid oklch(1 0 0 / 0.10)",
-                  borderRadius: "0.5rem",
-                  color: "oklch(0.92 0.03 290)",
-                  outline: "none",
-                  minHeight: "100px",
-                  resize: "vertical",
-                  fontFamily: "inherit",
-                }}
-              />
-            </div>
+              <div style={{ marginBottom: "1rem" }}>
+                <label style={{ display: "block", color: "oklch(0.65 0.05 290)", marginBottom: "0.5rem", fontSize: "0.875rem" }}>
+                  Notes
+                </label>
+                <textarea
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Add notes about this lead..."
+                  style={{
+                    width: "100%",
+                    padding: "0.75rem",
+                    background: "oklch(0.16 0.10 290 / 0.6)",
+                    border: "1px solid oklch(1 0 0 / 0.10)",
+                    borderRadius: "0.25rem",
+                    color: "oklch(0.92 0.03 290)",
+                    minHeight: "100px",
+                    fontFamily: "inherit",
+                  }}
+                />
+              </div>
 
-            <div style={{ display: "flex", gap: "1rem" }}>
-              <button
-                onClick={() => setSelectedLead(null)}
-                style={{
-                  flex: 1,
-                  padding: "0.75rem",
-                  background: "oklch(0.16 0.10 290 / 0.6)",
-                  color: "oklch(0.92 0.03 290)",
-                  border: "1px solid oklch(1 0 0 / 0.10)",
-                  borderRadius: "0.5rem",
-                  fontWeight: 500,
-                  cursor: "pointer",
-                }}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleUpdateStatus}
-                disabled={!newStatus || updateStatusMutation.isPending}
-                style={{
-                  flex: 1,
-                  padding: "0.75rem",
-                  background: "oklch(0.72 0.12 75)",
-                  color: "oklch(0.10 0.07 290)",
-                  border: "none",
-                  borderRadius: "0.5rem",
-                  fontWeight: 500,
-                  cursor: "pointer",
-                  opacity: !newStatus || updateStatusMutation.isPending ? 0.6 : 1,
-                }}
-              >
-                {updateStatusMutation.isPending ? "Saving..." : "Save Changes"}
-              </button>
+              <div style={{ display: "flex", gap: "1rem" }}>
+                <button
+                  onClick={handleUpdateStatus}
+                  disabled={!newStatus}
+                  style={{
+                    flex: 1,
+                    padding: "0.75rem",
+                    background: "oklch(0.72 0.12 75)",
+                    color: "oklch(0.10 0.07 290)",
+                    border: "none",
+                    borderRadius: "0.25rem",
+                    fontWeight: 500,
+                    cursor: newStatus ? "pointer" : "not-allowed",
+                    opacity: newStatus ? 1 : 0.5,
+                  }}
+                >
+                  Update
+                </button>
+                <button
+                  onClick={() => setSelectedLead(null)}
+                  style={{
+                    flex: 1,
+                    padding: "0.75rem",
+                    background: "oklch(0.16 0.10 290 / 0.6)",
+                    color: "oklch(0.92 0.03 290)",
+                    border: "1px solid oklch(1 0 0 / 0.10)",
+                    borderRadius: "0.25rem",
+                    fontWeight: 500,
+                    cursor: "pointer",
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

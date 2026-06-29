@@ -256,7 +256,27 @@ export const appRouter = router({
         closed: closedCount,
         spam: spamCount,
       };
-        }),
+    }),
+
+    exportAll: protectedProcedure
+      .input(
+        z.object({
+          status: z.string().optional(),
+        })
+      )
+      .query(async ({ input, ctx }) => {
+        if (ctx.user?.role !== "admin") {
+          throw new Error("Unauthorized");
+        }
+
+        const leads = await getLeads(10000, 0, input.status, undefined);
+        
+        return {
+          leads,
+          count: leads.length,
+          timestamp: new Date().toISOString(),
+        };
+      }),
   }),
 
   telegram: router({
