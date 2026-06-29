@@ -9,6 +9,14 @@ import { Menu, X } from "lucide-react";
 
 const LOGO_URL = "/manus-storage/veritas-logo-transparent_5403bb4c.png";
 const TWT_LOGO_URL = "/manus-storage/twt-logo_b0381de3.webp";
+const INSTAGRAM_LOGO_URL = "/manus-storage/instagram-logo_c2f4a8b1.webp";
+const FACEBOOK_LOGO_URL = "/manus-storage/facebook-logo_d1e5b9c2.webp";
+
+const SOCIAL_LINKS = [
+  { url: "https://x.com/veritasofgrace", icon: TWT_LOGO_URL, label: "X (Twitter)", name: "twitter" },
+  { url: "https://instagram.com/veritasofgrace", icon: INSTAGRAM_LOGO_URL, label: "Instagram", name: "instagram" },
+  { url: "https://facebook.com/veritasofgrace", icon: FACEBOOK_LOGO_URL, label: "Facebook", name: "facebook" },
+];
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: "en", label: "EN" },
@@ -107,20 +115,25 @@ export default function Navbar() {
 
           {/* Right: Social + Language Switcher + CTA */}
           <div className="hidden lg:flex items-center gap-4">
-            {/* TWT Logo Link */}
-            <a
-              href="https://x.com/veritasofgrace"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-opacity duration-200 hover:opacity-80"
-              aria-label="Follow us on X (Twitter)"
-            >
-              <img
-                src={TWT_LOGO_URL}
-                alt="X (Twitter)"
-                className="h-5 w-5 object-contain"
-              />
-            </a>
+            {/* Social Media Links */}
+            <div className="flex items-center gap-3">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-opacity duration-200 hover:opacity-80"
+                  aria-label={`Follow us on ${social.label}`}
+                >
+                  <img
+                    src={social.icon}
+                    alt={social.label}
+                    className="h-5 w-5 object-contain"
+                  />
+                </a>
+              ))}
+            </div>
             {/* Language Switcher */}
             <div className="flex items-center gap-1">
               {LANGS.map((l, i) => (
