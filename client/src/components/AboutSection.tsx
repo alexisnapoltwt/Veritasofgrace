@@ -69,12 +69,24 @@ export default function AboutSection() {
               >
                 {/* Founder Photo */}
                 <div className="flex justify-center mb-8">
-                  <img
-                    src={FOUNDER_PHOTO_URL}
-                    alt="Founder - Certified Aesthetic Engineer"
-                    className="w-48 h-64 object-cover rounded-lg"
-                    style={{ opacity: 0.95 }}
-                  />
+                  <div
+                    className="relative"
+                    style={{
+                      width: "200px",
+                      height: "280px",
+                      background: "linear-gradient(135deg, oklch(0.72 0.12 75 / 0.3) 0%, oklch(0.25 0.14 290 / 0.2) 100%)",
+                      borderRadius: "0.5rem",
+                      padding: "8px",
+                      boxShadow: "0 20px 60px oklch(0 0 0 / 0.3)",
+                    }}
+                  >
+                    <img
+                      src={FOUNDER_PHOTO_URL}
+                      alt="Founder - Certified Aesthetic Engineer"
+                      className="w-full h-full object-cover rounded"
+                      style={{ opacity: 0.95 }}
+                    />
+                  </div>
                 </div>
 
                 {/* Quote */}
