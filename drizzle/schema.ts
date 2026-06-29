@@ -26,3 +26,26 @@ export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
 // TODO: Add your tables here
+
+/**
+ * Leads table for storing form submissions from the contact form.
+ * Tracks all lead information, status, and timestamps.
+ */
+export const leads = mysqlTable("leads", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 20 }),
+  businessType: varchar("businessType", { length: 100 }),
+  message: text("message"),
+  status: mysqlEnum("status", ["new", "contacted", "qualified", "closed", "spam"]).default("new").notNull(),
+  notes: text("notes"),
+  source: varchar("source", { length: 100 }).default("website").notNull(),
+  ipAddress: varchar("ipAddress", { length: 45 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  contactedAt: timestamp("contactedAt"),
+});
+
+export type Lead = typeof leads.$inferSelect;
+export type InsertLead = typeof leads.$inferInsert;

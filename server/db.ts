@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and, ilike } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, leads, InsertLead, Lead } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -87,6 +87,137 @@ export async function getUserByOpenId(openId: string) {
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
 
   return result.length > 0 ? result[0] : undefined;
+}
+
+// Lead queries
+export async function createLead(lead: InsertLead): Promise<Lead | null> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot create lead: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db.insert(leads).values(lead);
+    if (result[0].insertId) {
+      const createdLead = await db
+        .select()
+        .from(leads)
+        .where(eq(leads.id, Number(result[0].insertId)))
+        .limit(1);
+      return createdLead.length > 0 ? createdLead[0] : null;
+    }
+    return null;
+  } catch (error) {
+    console.error("[Database] Failed to create lead:", error);
+    throw error;
+  }
+}
+
+export async function getLeads(
+  limit: number = 50,
+  offset: number = 0,
+  status?: string,
+  search?: string
+): Promise<Lead[]> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get leads: database not available");
+    return [];
+  }
+
+  try {
+    const conditions: any[] = [];
+
+    if (status) {
+      conditions.push(eq(leads.status, status as any));
+    }
+
+    if (search) {
+      conditions.push(
+        ilike(leads.name, `%${search}%`)
+      );
+    }
+
+    let query = db.select().from(leads);
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions)) as any;
+    }
+
+    const result = await (query as any)
+      .orderBy(desc(leads.createdAt))
+      .limit(limit)
+      .offset(offset);
+
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to get leads:", error);
+    return [];
+  }
+}
+
+export async function getLeadById(id: number): Promise<Lead | null> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get lead: database not available");
+    return null;
+  }
+
+  try {
+    const result = await db.select().from(leads).where(eq(leads.id, id)).limit(1);
+    return result.length > 0 ? result[0] : null;
+  } catch (error) {
+    console.error("[Database] Failed to get lead:", error);
+    return null;
+  }
+}
+
+export async function updateLeadStatus(
+  id: number,
+  status: string,
+  notes?: string
+): Promise<Lead | null> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot update lead: database not available");
+    return null;
+  }
+
+  try {
+    const updateData: any = { status };
+    if (notes !== undefined) {
+      updateData.notes = notes;
+    }
+    if (status === "contacted") {
+      updateData.contactedAt = new Date();
+    }
+
+    await db.update(leads).set(updateData).where(eq(leads.id, id));
+    return await getLeadById(id);
+  } catch (error) {
+    console.error("[Database] Failed to update lead:", error);
+    throw error;
+  }
+}
+
+export async function getLeadCount(status?: string): Promise<number> {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get lead count: database not available");
+    return 0;
+  }
+
+  try {
+    let query = db.select().from(leads);
+    if (status) {
+      query = query.where(eq(leads.status, status as any)) as any;
+    }
+    const result = await (query as any);
+    return result.length;
+  } catch (error) {
+    console.error("[Database] Failed to get lead count:", error);
+    return 0;
+  }
 }
 
 // TODO: add feature queries here as your schema grows.

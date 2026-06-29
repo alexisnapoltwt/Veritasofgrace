@@ -11,6 +11,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
 import Booking from "./pages/Booking";
+import LeadsDashboard from "./pages/LeadsDashboard";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -18,6 +19,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/book"} component={Booking} />
+      <Route path={"/admin/leads"} component={LeadsDashboard} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

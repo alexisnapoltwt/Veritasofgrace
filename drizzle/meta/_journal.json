@@ -8,6 +8,13 @@
       "when": 1782592460945,
       "tag": "0000_white_miracleman",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1782760481709,
+      "tag": "0001_absurd_vanisher",
+      "breakpoints": true
     }
   ]
 }
